@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Kết quả tích hợp</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+         background: #f4f6f8; margin: 0; padding: 0; color: #1f2937; }
+  .wrap { max-width: 680px; margin: 48px auto; background: #fff; border-radius: 12px;
+          padding: 32px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+  h1 { font-size: 20px; }
+  a.btn { display: inline-block; background: #16a34a; color: #fff; text-decoration: none;
+          padding: 12px 20px; border-radius: 8px; font-weight: 600; margin: 16px 0; }
+  a.back { display: inline-block; margin-left: 12px; color: #2563eb; text-decoration: none; font-size: 14px; }
+  pre { background: #0f172a; color: #e2e8f0; padding: 16px; border-radius: 8px;
+        font-size: 13px; white-space: pre-wrap; max-height: 400px; overflow-y: auto; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>✅ Xử lý xong</h1>
+  <a class="btn" href="{{ url_for('download', fname=download_id) }}">Tải file đã tích hợp</a>
+  <a class="back" href="{{ url_for('index') }}">← Xử lý file khác</a>
+  <h3>Nhật ký xử lý</h3>
+  <pre>{% for line in log %}{{ line }}
+{% endfor %}</pre>
+</div>
+</body>
+</html>

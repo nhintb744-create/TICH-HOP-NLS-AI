@@ -1,0 +1,172 @@
+{
+  "1": {
+    "title": "Thế giới kĩ thuật số",
+    "ma_nls": "9.TC2.5.4",
+    "mo_ta_nls": "Chỉ ra được nơi để tìm kiếm cơ hội phát triển bản thân và cập nhật sự phát triển công nghệ số.",
+    "ma_ai": "9.A2.1",
+    "mo_ta_ai": "Nêu được các dẫn chứng để giải thích được tại sao AI lại có tác động lớn đến xã hội.",
+    "muc_tieu_chung": "Đánh giá tác động sâu rộng của thiết bị KTS và Trí tuệ nhân tạo đối với sự phát triển của xã hội.",
+    "nls_hoat_dong": "Sử dụng máy tính truy cập xem các video thực tế về Internet vạn vật (IoT).",
+    "ai_hoat_dong": "Tranh luận mở: Việc ứng dụng AI rộng rãi ở nhà máy mang lại cơ hội việc làm mới hay gây thất nghiệp nhiều hơn?"
+  },
+  "2": {
+    "title": "Thông tin trong giải quyết vấn đề",
+    "ma_nls": "9.TC2.1.2",
+    "mo_ta_nls": "Thực hiện phân tích, so sánh, đánh giá được độ tin cậy và độ chính xác của các nguồn dữ liệu, thông tin và nội dung số.",
+    "ma_ai": "9.A3.1",
+    "mo_ta_ai": "Phát triển tư duy phản biện – biết phân tích, đánh giá thông tin do AI cung cấp.",
+    "muc_tieu_chung": "Phát triển tư duy phản biện khi tiếp nhận thông tin; biết kiểm chứng nội dung do công cụ AI tự tạo ra.",
+    "nls_hoat_dong": "Thực hành dùng máy tìm kiếm thu thập thông tin làm tư liệu cho môn Lịch sử.",
+    "ai_hoat_dong": "Thực hành phát hiện và dùng Google kiểm chứng các thông tin \"ảo giác\" (sai sự thật) do Chatbot tạo ra."
+  },
+  "3": {
+    "title": "Thực hành: Đánh giá chất lượng thông tin",
+    "ma_nls": "9.TC2.1.1",
+    "mo_ta_nls": "Tổ chức được tìm kiếm dữ liệu, thông tin và nội dung trong môi trường số.",
+    "ma_ai": "9.B2.1",
+    "mo_ta_ai": "Trình bày được vai trò của người dùng trong kiểm soát và chịu trách nhiệm đối với kết quả cuối cùng do công cụ số/AI tạo ra.",
+    "muc_tieu_chung": "Phát triển tư duy phản biện khi tiếp nhận thông tin; biết kiểm chứng nội dung do công cụ AI tự tạo ra.",
+    "nls_hoat_dong": "Thực hành dùng máy tìm kiếm thu thập thông tin làm tư liệu cho môn Lịch sử.",
+    "ai_hoat_dong": "Thực hành phát hiện và dùng Google kiểm chứng các thông tin \"ảo giác\" (sai sự thật) do Chatbot tạo ra."
+  },
+  "4": {
+    "title": "Một số vấn đề pháp lí về sử dụng dịch vụ Internet",
+    "ma_nls": "9.TC2.2.5",
+    "mo_ta_nls": "Thảo luận về các chuẩn mực hành vi và cách sử dụng công nghệ số và tương tác trong môi trường số.",
+    "ma_ai": "9.A2.2",
+    "mo_ta_ai": "Giải thích được các vấn đề “thiên vị”, “thành kiến” mà AI có thể gây ra đối với xã hội; tác động đến chuẩn mực xã hội.",
+    "muc_tieu_chung": "Nắm vững luật pháp không gian mạng; phân tích vấn đề \"thiên vị\", \"thành kiến\" nảy sinh từ AI.",
+    "nls_hoat_dong": "Tra cứu các văn bản luật Sở hữu trí tuệ trên mạng Internet.",
+    "ai_hoat_dong": "Phân tích Case study: Thuật toán AI tuyển dụng tự động loại hồ sơ ứng viên nữ do học từ dữ liệu cũ thiên vị."
+  },
+  "5": {
+    "title": "Tìm hiểu phần mềm mô phỏng",
+    "ma_nls": "9.TC2.5.2",
+    "mo_ta_nls": "Đánh giá được nhu cầu cá nhân; lựa chọn được các công cụ số và giải pháp công nghệ để giải quyết.",
+    "ma_ai": "9.C2.1",
+    "mo_ta_ai": "Đề xuất được những ý tưởng mới, sáng tạo để giải quyết một vấn đề bằng cách ứng dụng công nghệ/AI.",
+    "muc_tieu_chung": "Ứng dụng phần mềm mô phỏng giải quyết bài toán; hiểu vai trò của việc chuẩn hóa dữ liệu đầu vào.",
+    "nls_hoat_dong": "Khai thác thay đổi thông số trên phần mềm mô phỏng khoa học tự nhiên (Phet).",
+    "ai_hoat_dong": "Liên hệ việc nhập thông số mô phỏng với việc tinh chỉnh dữ liệu huấn luyện (Training Data) của hệ thống AI."
+  },
+  "6": {
+    "title": "Thực hành: Khai thác phần mềm mô phỏng",
+    "ma_nls": "9.TC2.5.3",
+    "mo_ta_nls": "Áp dụng được các công cụ và công nghệ số khác nhau để tạo ra kiến thức cũng như các quy trình và sản phẩm đổi mới.",
+    "ma_ai": "9.C3.1",
+    "mo_ta_ai": "Thực hiện được việc cải thiện bộ dữ liệu (thêm, xóa, sửa dữ liệu) để nâng cao chất lượng của sản phẩm (phần mềm mô phỏng/AI).",
+    "muc_tieu_chung": "Ứng dụng phần mềm mô phỏng giải quyết bài toán; hiểu vai trò của việc chuẩn hóa dữ liệu đầu vào.",
+    "nls_hoat_dong": "Khai thác thay đổi thông số trên phần mềm mô phỏng khoa học tự nhiên (Phet).",
+    "ai_hoat_dong": "Liên hệ việc nhập thông số mô phỏng với việc tinh chỉnh dữ liệu huấn luyện (Training Data) của hệ thống AI."
+  },
+  "7": {
+    "title": "Trình bày thông tin trong trao đổi và hợp tác",
+    "ma_nls": "9.TC2.2.4",
+    "mo_ta_nls": "Lựa chọn được các công cụ và công nghệ số cho các quá trình hợp tác.",
+    "ma_ai": "9.A3.2",
+    "mo_ta_ai": "Nâng cao kỹ năng hợp tác và giao tiếp – làm việc hiệu quả với con người và các công cụ hỗ trợ số.",
+    "muc_tieu_chung": "Vận dụng công cụ trực quan làm việc nhóm; biết phân chia hợp lý giữa sáng tạo con người và sức mạnh AI.",
+    "nls_hoat_dong": "Các nhóm dùng phần mềm thiết kế Mindmap, chèn liên kết tài nguyên số.",
+    "ai_hoat_dong": "Thảo luận phân công: Phần cấu trúc logic nào con người tự tư duy phân tích, phần tìm kiếm số liệu nào nhờ AI hỗ trợ."
+  },
+  "8": {
+    "title": "Thực hành: sử dụng công cụ trực quan trình bày thông tin",
+    "ma_nls": "9.TC2.3.1",
+    "mo_ta_nls": "Chỉ ra được cách tạo và chỉnh sửa nội dung ở các định dạng khác nhau.",
+    "ma_ai": "9.A3.3",
+    "mo_ta_ai": "Thực hành xác định mục tiêu học tập cá nhân, sử dụng các công cụ thông minh để rèn luyện kỹ năng viết, đọc, vẽ, tư duy logic.",
+    "muc_tieu_chung": "Vận dụng công cụ trực quan làm việc nhóm; biết phân chia hợp lý giữa sáng tạo con người và sức mạnh AI.",
+    "nls_hoat_dong": "Các nhóm dùng phần mềm thiết kế Mindmap, chèn liên kết tài nguyên số.",
+    "ai_hoat_dong": "Thảo luận phân công: Phần cấu trúc logic nào con người tự tư duy phân tích, phần tìm kiếm số liệu nào nhờ AI hỗ trợ."
+  },
+  "9a": {
+    "title": "Sử dụng công cụ xác thực dữ liệu",
+    "ma_nls": "9.TC2.1.3",
+    "mo_ta_nls": "Lựa chọn được dữ liệu, thông tin và nội dung để tổ chức, lưu trữ và truy xuất một cách thường xuyên.",
+    "ma_ai": "9.C3.1",
+    "mo_ta_ai": "Thực hiện được việc cải thiện, chuẩn hóa và xác thực dữ liệu để nâng cao chất lượng của thông tin xử lý.",
+    "muc_tieu_chung": "Ứng dụng hàm xác thực và hàm logic (IF, COUNTIF) để tự động hóa; hiểu nền tảng ra quyết định của AI.",
+    "nls_hoat_dong": "Thực hành cài đặt Data Validation và dùng hàm IF cảnh báo chi tiêu trong bảng tính.",
+    "ai_hoat_dong": "Phân tích: Logic hàm IF rẽ nhánh tự động chính là thuật toán nền tảng mô phỏng cách các hệ thống AI ra quyết định."
+  },
+  "10a": {
+    "title": "Sử dụng hàm COUNTIF",
+    "ma_nls": "9.TC2.1.3",
+    "mo_ta_nls": "Lựa chọn được dữ liệu, thông tin để truy xuất chúng một cách thường xuyên trong môi trường có cấu trúc.",
+    "ma_ai": "9.D1.1",
+    "mo_ta_ai": "Xác định được một vấn đề thực tế (ví dụ: đếm dữ liệu theo logic) có thể giải quyết bằng các quy tắc thuật toán tương tự AI.",
+    "muc_tieu_chung": "Ứng dụng hàm xác thực và hàm logic (IF, COUNTIF) để tự động hóa; hiểu nền tảng ra quyết định của AI.",
+    "nls_hoat_dong": "Thực hành cài đặt Data Validation và dùng hàm IF cảnh báo chi tiêu trong bảng tính.",
+    "ai_hoat_dong": "Phân tích: Logic hàm IF rẽ nhánh tự động chính là thuật toán nền tảng mô phỏng cách các hệ thống AI ra quyết định."
+  },
+  "11a": {
+    "title": "Sử dụng hàm SUMIF",
+    "ma_nls": "9.TC2.1.3",
+    "mo_ta_nls": "Lựa chọn được dữ liệu, thông tin để truy xuất chúng một cách thường xuyên trong môi trường có cấu trúc.",
+    "ma_ai": "9.D1.1",
+    "mo_ta_ai": "Xác định được vấn đề thực tế có thể tự động hóa giải quyết bằng các câu lệnh logic.",
+    "muc_tieu_chung": "Ứng dụng hàm xác thực và hàm logic (IF, COUNTIF) để tự động hóa; hiểu nền tảng ra quyết định của AI.",
+    "nls_hoat_dong": "Thực hành cài đặt Data Validation và dùng hàm IF cảnh báo chi tiêu trong bảng tính.",
+    "ai_hoat_dong": "Phân tích: Logic hàm IF rẽ nhánh tự động chính là thuật toán nền tảng mô phỏng cách các hệ thống AI ra quyết định."
+  },
+  "12a": {
+    "title": "Sử dụng hàm IF",
+    "ma_nls": "9.TC2.1.3",
+    "mo_ta_nls": "Lựa chọn được dữ liệu, thông tin để truy xuất chúng một cách thường xuyên.",
+    "ma_ai": "9.D1.1",
+    "mo_ta_ai": "Lập được kế hoạch logic cho một vấn đề thực tế để giải quyết bằng máy tính.",
+    "muc_tieu_chung": "Ứng dụng hàm xác thực và hàm logic (IF, COUNTIF) để tự động hóa; hiểu nền tảng ra quyết định của AI.",
+    "nls_hoat_dong": "Thực hành cài đặt Data Validation và dùng hàm IF cảnh báo chi tiêu trong bảng tính.",
+    "ai_hoat_dong": "Phân tích: Logic hàm IF rẽ nhánh tự động chính là thuật toán nền tảng mô phỏng cách các hệ thống AI ra quyết định."
+  },
+  "13a": {
+    "title": "Hoàn thiện bảng tính quản lí tài chính gia đình",
+    "ma_nls": "9.TC2.3.2",
+    "mo_ta_nls": "Thảo luận các cách sửa đổi, tinh chỉnh, cải thiện và tích hợp các thông tin mới để tạo ra nội dung độc đáo.",
+    "ma_ai": "9.D2.1",
+    "mo_ta_ai": "Lập kế hoạch và triển khai thực hiện làm việc nhóm để phát triển và hoàn thiện một sản phẩm ứng dụng.",
+    "muc_tieu_chung": "Ứng dụng hàm xác thực và hàm logic (IF, COUNTIF) để tự động hóa; hiểu nền tảng ra quyết định của AI.",
+    "nls_hoat_dong": "Thực hành cài đặt Data Validation và dùng hàm IF cảnh báo chi tiêu trong bảng tính.",
+    "ai_hoat_dong": "Phân tích: Logic hàm IF rẽ nhánh tự động chính là thuật toán nền tảng mô phỏng cách các hệ thống AI ra quyết định."
+  },
+  "14": {
+    "title": "Giải quyết vấn đề",
+    "ma_nls": "9.TC2.3.4",
+    "mo_ta_nls": "Liệt kê được các hướng dẫn cho một hệ thống máy tính để giải quyết một vấn đề nhất định.",
+    "ma_ai": "9.D1.1",
+    "mo_ta_ai": "Xác định được một vấn đề thực tế có thể giải quyết bằng tư duy thuật toán/AI và lập kế hoạch sơ bộ.",
+    "muc_tieu_chung": "Phân rã bài toán lớn thành các bước logic; ứng dụng tư duy thuật toán lập trình giải quyết vấn đề.",
+    "nls_hoat_dong": "Thực hành lập trình thuật toán điều khiển nhân vật chạy theo quy luật trên Scratch.",
+    "ai_hoat_dong": "Tìm hiểu cách tạo một mô hình AI đơn giản (ví dụ dùng Teachable Machine nhận diện hình ảnh) trên các nền tảng có sẵn."
+  },
+  "15": {
+    "title": "Bài toán tin học",
+    "ma_nls": "9.TC2.3.4",
+    "mo_ta_nls": "Liệt kê được các hướng dẫn cho hệ thống máy tính để thực hiện một nhiệm vụ cụ thể.",
+    "ma_ai": "9.C2.1",
+    "mo_ta_ai": "Vận dụng kiến thức để đề xuất giải pháp, tạo ra các khối lệnh/mô hình giải quyết vấn đề.",
+    "muc_tieu_chung": "Phân rã bài toán lớn thành các bước logic; ứng dụng tư duy thuật toán lập trình giải quyết vấn đề.",
+    "nls_hoat_dong": "Thực hành lập trình thuật toán điều khiển nhân vật chạy theo quy luật trên Scratch.",
+    "ai_hoat_dong": "Tìm hiểu cách tạo một mô hình AI đơn giản (ví dụ dùng Teachable Machine nhận diện hình ảnh) trên các nền tảng có sẵn."
+  },
+  "16": {
+    "title": "Thực hành: Lập chương trình máy tính",
+    "ma_nls": "9.TC2.3.4",
+    "mo_ta_nls": "Lập kế hoạch và phát triển chuỗi câu lệnh cho máy tính để giải quyết vấn đề.",
+    "ma_ai": "9.C2.1",
+    "mo_ta_ai": "Vận dụng được kiến thức để tạo ra một sản phẩm công nghệ đơn giản dựa trên các nền tảng có sẵn.",
+    "muc_tieu_chung": "Phân rã bài toán lớn thành các bước logic; ứng dụng tư duy thuật toán lập trình giải quyết vấn đề.",
+    "nls_hoat_dong": "Thực hành lập trình thuật toán điều khiển nhân vật chạy theo quy luật trên Scratch.",
+    "ai_hoat_dong": "Tìm hiểu cách tạo một mô hình AI đơn giản (ví dụ dùng Teachable Machine nhận diện hình ảnh) trên các nền tảng có sẵn."
+  },
+  "17": {
+    "title": "Tin học và thế giới nghề nghiệp",
+    "ma_nls": "9.TC2.5.4",
+    "mo_ta_nls": "Chỉ ra được nơi để tìm kiếm cơ hội phát triển bản thân và cập nhật sự phát triển công nghệ số trong định hướng nghề nghiệp.",
+    "ma_ai": "9.A3.4",
+    "mo_ta_ai": "Phân tích được những thay đổi mà AI có thể mang lại cho các ngành nghề trong tương lai, và các kỹ năng cần trang bị.",
+    "muc_tieu_chung": "Cập nhật định hướng nghề nghiệp công nghệ; rèn luyện kỹ năng học tập suốt đời thích ứng kỉ nguyên AI.",
+    "nls_hoat_dong": "Tra cứu lộ trình học tập, đào tạo các ngành Khoa học Máy tính tại các trường ĐH.",
+    "ai_hoat_dong": "Lập bảng so sánh đối chiếu những tác vụ máy móc AI làm xuất sắc nhất và những kỹ năng mềm con người cần trang bị."
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "1": {
+    "title": "Bài 1: Lược sử công cụ tính toán",
+    "ma_nls": "8.TC2.5.4",
+    "mo_ta_nls": "Chỉ ra được nơi để tìm kiếm cơ hội phát triển bản thân và cập nhật sự phát triển công nghệ số.",
+    "ma_ai": "8.A1.1",
+    "mo_ta_ai": "Nêu được một số lĩnh vực mà AI không nên thay thế con người, chẳng hạn như Giáo dục, Y tế, Nghệ thuật.",
+    "muc_tieu_chung": "Hiểu lịch sử phát triển thiết bị số; xác định các lĩnh vực nhân văn AI không nên thay thế con người.",
+    "nls_hoat_dong": "Sử dụng máy tính tra cứu dòng thời gian phát triển của các thế hệ máy tính điện tử.",
+    "ai_hoat_dong": "Tranh biện: Robot AI mổ chính xác, nhưng có thay thế được bác sĩ trong việc thấu hiểu tâm lý bệnh nhân không?"
+  },
+  "2": {
+    "title": "Bài 2: Thông tin trong môi trường số",
+    "ma_nls": "8.TC2.1.2",
+    "mo_ta_nls": "Thực hiện phân tích, so sánh, đánh giá được độ tin cậy và độ chính xác của các nguồn dữ liệu, thông tin và nội dung số.",
+    "ma_ai": "8.B1.1",
+    "mo_ta_ai": "Phân loại được các loại rủi ro an toàn khác nhau của AI (ví dụ: rủi ro về dữ liệu, rủi ro về thuật toán thiên vị, rủi ro bị lừa đảo).",
+    "muc_tieu_chung": "Đánh giá độ tin cậy của thông tin số; nhận diện rủi ro sai lệch do thuật toán ưu tiên.",
+    "nls_hoat_dong": "Lướt mạng tìm kiếm tin tức đa chiều về một sự kiện trên máy tính.",
+    "ai_hoat_dong": "Phân tích rủi ro thuật toán: Tại sao AI của Tiktok/Facebook ưu tiên hiển thị tin tức giật gân, gây sốc?"
+  },
+  "3": {
+    "title": "Bài 3: Thực hành: Khai thác thông tin số",
+    "ma_nls": "8.TC2.1.2",
+    "mo_ta_nls": "Thực hiện phân tích, diễn giải và đánh giá được dữ liệu, thông tin và nội dung số.",
+    "ma_ai": "8.A2.1",
+    "mo_ta_ai": "Nhận biết và giải thích được rằng hệ thống AI có thể thu thập, phân tích dữ liệu cá nhân (vị trí, thói quen...) để kiểm soát hành vi.",
+    "muc_tieu_chung": "Khai thác thông tin số hiệu quả; cảnh giác việc AI thu thập dữ liệu thói quen để quảng cáo.",
+    "nls_hoat_dong": "Thực hành tìm kiếm thông tin một món đồ học tập và lưu ảnh, giá tiền vào máy.",
+    "ai_hoat_dong": "Trải nghiệm \"vết tích số\": Quan sát việc vừa tìm món đồ xong, các web khác lập tức hiển thị quảng cáo món đồ đó."
+  },
+  "4": {
+    "title": "Bài 4: Đạo đức và văn hóa trong sử dụng công nghê kĩ thuật số",
+    "ma_nls": "8.TC2.2.5",
+    "mo_ta_nls": "Thảo luận về các chuẩn mực hành vi và cách sử dụng công nghệ số và tương tác trong môi trường số.",
+    "ma_ai": "8.B1.1",
+    "mo_ta_ai": "Nêu được một số rủi ro khi sử dụng AI trong trường hợp cụ thể như nhận dạng cảm xúc có thể xâm phạm quyền riêng tư, đưa ra kết luận sai.",
+    "muc_tieu_chung": "Tuân thủ đạo đức khi dùng công nghệ; phân tích các rủi ro xâm phạm quyền riêng tư của hệ thống AI.",
+    "nls_hoat_dong": "Tra cứu Luật An ninh mạng trực tuyến về các hành vi bị cấm.",
+    "ai_hoat_dong": "Phân tích tình huống: Trường học dùng Camera AI nhận diện khuôn mặt liên tục có vi phạm quyền riêng tư không?"
+  },
+  "5": {
+    "title": "Bài 5: Sử dụng bảng tính giải quyết bài toán thực tế",
+    "ma_nls": "8.TC2.3.1",
+    "mo_ta_nls": "Chỉ ra được cách tạo và chỉnh sửa nội dung ở các định dạng khác nhau.",
+    "ma_ai": "8.C5.1",
+    "mo_ta_ai": "Phân tích được tầm quan trọng của việc sử dụng bộ dữ liệu “sạch” và “công bằng” để tạo ra các công cụ AI có đạo đức.",
+    "muc_tieu_chung": "Vận dụng hàm bảng tính giải toán; liên hệ thuật toán lọc của máy tính với phương pháp Học máy.",
+    "nls_hoat_dong": "Thực hành dùng AutoFilter để lọc danh sách học sinh theo điều kiện.",
+    "ai_hoat_dong": "So sánh thao tác lọc dữ liệu thủ công với cách hệ thống AI tự động phân loại và lọc hàng triệu email rác."
+  },
+  "6": {
+    "title": "Bài 6: Sắp xếp và lọc dữ liệu",
+    "ma_nls": "8.TC2.1.3",
+    "mo_ta_nls": "Lựa chọn được dữ liệu, thông tin và nội dung để tổ chức, lưu trữ và truy xuất chúng một cách thường xuyên trong môi trường số.",
+    "ma_ai": "8.C5.2",
+    "mo_ta_ai": "Trình bày và phân biệt được ba phương pháp học máy cơ bản (học có giám sát, học không giám sát, học tăng cường).",
+    "muc_tieu_chung": "Vận dụng hàm bảng tính giải toán; liên hệ thuật toán lọc của máy tính với phương pháp Học máy.",
+    "nls_hoat_dong": "Thực hành dùng AutoFilter để lọc danh sách học sinh theo điều kiện.",
+    "ai_hoat_dong": "So sánh thao tác lọc dữ liệu thủ công với cách hệ thống AI tự động phân loại và lọc hàng triệu email rác."
+  },
+  "7": {
+    "title": "Bài 7: Trình bày dữ liệu bằng biểu đồ",
+    "ma_nls": "8.TC2.3.1",
+    "mo_ta_nls": "Thể hiện được bản thân thông qua việc tạo ra các nội dung số.",
+    "ma_ai": "8.D1.1",
+    "mo_ta_ai": "Nêu được ví dụ cụ thể về một vấn đề trong trường học/cộng đồng có thể được giải quyết hoặc cải thiện bằng AI.",
+    "muc_tieu_chung": "Trực quan hóa dữ liệu biểu đồ; đề xuất ý tưởng dùng công nghệ/AI giải quyết vấn đề cộng đồng.",
+    "nls_hoat_dong": "Thực hành vẽ biểu đồ cột thể hiện sự biến đổi lượng rác thải trên máy tính.",
+    "ai_hoat_dong": "Dựa vào biểu đồ, viết đoạn ngắn đề xuất ý tưởng dùng hệ thống AI nhận diện để phân loại rác tự động."
+  },
+  "8": {
+    "title": "Bài 8a. Làm việc với danh sách dạng liệt kê và hình ảnh trong văn bản",
+    "ma_nls": "8.TC2.3.2",
+    "mo_ta_nls": "Làm việc với các mục nội dung và thông tin mới khác nhau, sửa đổi, tinh chỉnh và tích hợp chúng để tạo ra mục mới và độc đáo.",
+    "ma_ai": "8.C1.1",
+    "mo_ta_ai": "Trình bày được cách AI thực hiện một số chức năng cơ bản như “đọc”, “nghe”, “nhìn” và phân tích công nghệ đảm nhiệm.",
+    "muc_tieu_chung": "Sáng tạo văn bản chứa hình ảnh; nhận biết cách công cụ AI phân tích, xử lý hình ảnh.",
+    "nls_hoat_dong": "Thực hành chèn ảnh, co giãn, chỉnh sửa độ sáng tối của ảnh trong Word.",
+    "ai_hoat_dong": "Tìm hiểu nguyên lý ứng dụng như Google Photos dùng công nghệ AI để nhận diện khuôn mặt trong ảnh."
+  },
+  "9": {
+    "title": "Bài 9a. Tạo đầu trang, chân trang cho văn bản",
+    "ma_nls": "8.TC2.3.1",
+    "mo_ta_nls": "Chỉ ra được cách tạo và chỉnh sửa nội dung ở các định dạng khác nhau.",
+    "ma_ai": "8.A1.2",
+    "mo_ta_ai": "Nhận biết được về những rủi ro của việc lạm dụng các công cụ AI sáng tạo (AI tạo văn bản, hình ảnh), nguy cơ làm suy giảm tư duy.",
+    "muc_tieu_chung": "Hoàn thiện tài liệu chuyên nghiệp; nhận thức rủi ro lạm dụng công cụ AI sáng tạo làm thui chột tư duy.",
+    "nls_hoat_dong": "Thiết kế slide thuyết trình bằng Template có sẵn, chèn link video.",
+    "ai_hoat_dong": "Tranh luận: Mặt trái của việc ỷ lại Chatbot AI viết hộ toàn bộ kịch bản thuyết trình (mất đi giọng văn cá nhân)."
+  },
+  "10": {
+    "title": "Bài 10a. Định dang nâng cao cho trang chiếu",
+    "ma_nls": "8.TC2.3.1",
+    "mo_ta_nls": "Thể hiện được bản thân thông qua việc tạo ra các nội dung số.",
+    "ma_ai": "8.D2.1",
+    "mo_ta_ai": "Lập được kế hoạch cho một dự án sáng tạo có sử dụng AI theo nhóm nhỏ và thực hành tạo sản phẩm đơn giản.",
+    "muc_tieu_chung": "Hoàn thiện tài liệu chuyên nghiệp; nhận thức rủi ro lạm dụng công cụ AI sáng tạo làm thui chột tư duy.",
+    "nls_hoat_dong": "Thiết kế slide thuyết trình bằng Template có sẵn, chèn link video.",
+    "ai_hoat_dong": "Tranh luận: Mặt trái của việc ỷ lại Chatbot AI viết hộ toàn bộ kịch bản thuyết trình (mất đi giọng văn cá nhân)."
+  },
+  "11": {
+    "title": "Bài 11a. Sử dụng bản mẫu tạo bài trình chiếu",
+    "ma_nls": "8.TC2.2.2",
+    "mo_ta_nls": "Áp dụng được nhiều phương pháp tham chiếu và ghi nguồn khác nhau.",
+    "ma_ai": "8.B2.1",
+    "mo_ta_ai": "Nêu được hành vi tự giác trong việc bảo vệ dữ liệu cá nhân và tôn trọng bản quyền trong các dự án học tập có sử dụng AI.",
+    "muc_tieu_chung": "Hoàn thiện tài liệu chuyên nghiệp; nhận thức rủi ro lạm dụng công cụ AI sáng tạo làm thui chột tư duy.",
+    "nls_hoat_dong": "Thiết kế slide thuyết trình bằng Template có sẵn, chèn link video.",
+    "ai_hoat_dong": "Tranh luận: Mặt trái của việc ỷ lại Chatbot AI viết hộ toàn bộ kịch bản thuyết trình (mất đi giọng văn cá nhân)."
+  },
+  "12": {
+    "title": "Bài 12: Từ thuật toán đến chương trình",
+    "ma_nls": "8.TC2.3.4",
+    "mo_ta_nls": "Liệt kê được các hướng dẫn cho một hệ thống máy tính để giải quyết một vấn đề nhất định hoặc thực hiện một nhiệm vụ cụ thể.",
+    "ma_ai": "8.A3.3",
+    "mo_ta_ai": "Hiểu rõ trách nhiệm giải trình của con người khi học cách tạo hoặc thiết kế AI.",
+    "muc_tieu_chung": "Hiểu sự chuyển đổi từ thuật toán sang lệnh; nhận thức trách nhiệm pháp lý đối với lỗi của AI.",
+    "nls_hoat_dong": "Mô phỏng kịch bản lệnh di chuyển nhân vật cơ bản trên Scratch.",
+    "ai_hoat_dong": "Thảo luận: Nếu một ô tô tự lái bằng AI gây tai nạn do lỗi xử lý tín hiệu, ai phải chịu trách nhiệm pháp lý?"
+  },
+  "13": {
+    "title": "Bài 13: Biểu diễn dữ liệu",
+    "ma_nls": "8.TC2.3.4",
+    "mo_ta_nls": "Liệt kê được các hướng dẫn cho một hệ thống máy tính để giải quyết một vấn đề nhất định.",
+    "ma_ai": "8.C5.1",
+    "mo_ta_ai": "Nêu được ví dụ về quá trình huấn luyện AI một cách đơn giản.",
+    "muc_tieu_chung": "Ứng dụng cấu trúc điều khiển để lập trình; phân tích tính khả thi logic của các mô hình AI.",
+    "nls_hoat_dong": "Dùng vòng lặp và câu lệnh rẽ nhánh IF-THEN tạo một ứng dụng hỏi đáp trên Scratch.",
+    "ai_hoat_dong": "Lập sơ đồ rẽ nhánh kiểm tra dự án thu gom rác bằng AI (Nếu thiếu dữ liệu -> Dừng; Nếu đủ -> Thực hiện)."
+  },
+  "14": {
+    "title": "Bài 14: Cấu trúc điều khiển",
+    "ma_nls": "8.TC2.3.4",
+    "mo_ta_nls": "Liệt kê được các hướng dẫn cho một hệ thống máy tính để thực hiện một nhiệm vụ cụ thể.",
+    "ma_ai": "8.D1.1",
+    "mo_ta_ai": "Nêu được ví dụ và phân tích được tính khả thi của ý tưởng dự án AI bằng cách trả lời các câu hỏi về dữ liệu, chi phí, đạo đức.",
+    "muc_tieu_chung": "Ứng dụng cấu trúc điều khiển để lập trình; phân tích tính khả thi logic của các mô hình AI.",
+    "nls_hoat_dong": "Dùng vòng lặp và câu lệnh rẽ nhánh IF-THEN tạo một ứng dụng hỏi đáp trên Scratch.",
+    "ai_hoat_dong": "Lập sơ đồ rẽ nhánh kiểm tra dự án thu gom rác bằng AI (Nếu thiếu dữ liệu -> Dừng; Nếu đủ -> Thực hiện)."
+  },
+  "15": {
+    "title": "Bài 15: Gỡ lỗi",
+    "ma_nls": "8.TC2.5.1",
+    "mo_ta_nls": "Phân biệt được các vấn đề kỹ thuật khi vận hành thiết bị và sử dụng môi trường số, chọn được giải pháp cho chúng.",
+    "ma_ai": "8.B3.1",
+    "mo_ta_ai": "Nêu được các vấn đề đạo đức cần lưu ý đối với việc phát triển AI (bảo mật thông tin, không cung cấp thông tin sai lệch, không xúc phạm).",
+    "muc_tieu_chung": "Kỹ năng kiểm thử phần mềm và nhận thức tầm quan trọng của việc kiểm soát lỗi đạo đức của AI.",
+    "nls_hoat_dong": "Thực hành gỡ lỗi (debug) một đoạn mã Scratch được giao cố tình chạy sai.",
+    "ai_hoat_dong": "Liên hệ việc các công ty công nghệ phải gỡ lỗi AI tạo ảnh ngay lập tức khi phát hiện nó có hành vi phân biệt."
+  },
+  "16": {
+    "title": "Bài 16: Tin hoc với nghề nghiệp",
+    "ma_nls": "8.TC2.5.4",
+    "mo_ta_nls": "Thảo luận về lĩnh vực NLS của bản thân cần được cải thiện hoặc cập nhật; Chỉ ra nơi tìm kiếm cơ hội phát triển bản thân.",
+    "ma_ai": "8.A1.1",
+    "mo_ta_ai": "Nêu được một số lĩnh vực mà AI không nên thay thế con người (như Giáo dục: hiểu tâm lý học sinh, Y tế: động viên người bệnh...).",
+    "muc_tieu_chung": "Đánh giá xu hướng nghề nghiệp; xác định các kỹ năng cảm xúc, sáng tạo con người vượt trội hơn AI.",
+    "nls_hoat_dong": "Tìm kiếm trên mạng các ngành nghề lĩnh vực Khoa học máy tính đang hot.",
+    "ai_hoat_dong": "Lập danh sách nghề rập khuôn dễ bị AI thay thế và phân tích tại sao nghề đòi hỏi cảm xúc sẽ tiếp tục tồn tại."
+  }
+}

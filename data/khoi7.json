@@ -1,0 +1,146 @@
+{
+  "1": {
+    "ma_nls": "7.TC1.5.1",
+    "mo_ta_nls": "Chỉ ra được các vấn đề kỹ thuật thông thường và được xác định rõ ràng khi vận hành thiết bị và sử dụng môi trường số.",
+    "ma_ai": "7.A1.1",
+    "mo_ta_ai": "Giải thích được lý do vì sao con người cần giữ quyền ra quyết định (nhằm đảm bảo công bằng, an toàn...).",
+    "muc_tieu_chung": "Vận hành thiết bị số an toàn; nhận thức quyền quyết định cuối cùng của con người trước AI.",
+    "nls_hoat_dong": "Thực hành cắm cáp kết nối thiết bị chuột, bàn phím, camera.",
+    "ai_hoat_dong": "Thảo luận: Tại sao cửa tự động bằng AI luôn cần hệ thống mở khóa bằng tay của con người?"
+  },
+  "2": {
+    "ma_nls": "7.TC1.5.2",
+    "mo_ta_nls": "Chọn được các công cụ số thông thường và được xác định rõ ràng cũng như các giải pháp công nghệ có thể có để giải quyết những nhu cầu đó.",
+    "ma_ai": "7.A2.2",
+    "mo_ta_ai": "Nêu được các hậu quả có thể xảy ra nếu không có các quy định pháp lý nhằm ngăn chặn thiết kế và sản xuất công cụ AI có hại.",
+    "muc_tieu_chung": "Phân loại phần mềm điều khiển và hiểu rủi ro nếu thiếu luật pháp kiểm soát các ứng dụng AI.",
+    "nls_hoat_dong": "Mở máy tính, nhận diện và phân biệt hệ điều hành với phần mềm ứng dụng.",
+    "ai_hoat_dong": "Tìm kiếm tin tức hậu quả phần mềm AI giả giọng nói lừa đảo và sự cần thiết của luật pháp."
+  },
+  "3": {
+    "ma_nls": "7.TC1.1.3",
+    "mo_ta_nls": "Tổ chức được thông tin, dữ liệu và nội dung trong một môi trường có cấu trúc.",
+    "ma_ai": "7.C4.1",
+    "mo_ta_ai": "Phân tích được tầm quan trọng của việc sử dụng bộ dữ liệu “sạch” và “công bằng” để tạo ra các công cụ AI có đạo đức.",
+    "muc_tieu_chung": "Quản lý tệp/thư mục khoa học; hiểu dữ liệu \"sạch\", sắp xếp chuẩn quyết định chất lượng AI.",
+    "nls_hoat_dong": "Thực hành tạo cấu trúc cây thư mục khoa học trên ổ đĩa máy tính.",
+    "ai_hoat_dong": "Phân tích: Nếu bộ dữ liệu hình ảnh lưu lộn xộn, hệ thống AI sẽ nhận diện sai thế nào?"
+  },
+  "4": {
+    "ma_nls": "7.TC1.2.1",
+    "mo_ta_nls": "Thực hiện được các tương tác được xác định rõ ràng và thường xuyên với các công nghệ số.",
+    "ma_ai": "7.A3.1",
+    "mo_ta_ai": "Biết về xung đột giữa quyền tự chủ của con người và quyền tự chủ của AI, chỉ ra được tình huống cần đến một mức độ nhất định quyền tự chủ của AI.",
+    "muc_tieu_chung": "Sử dụng mạng xã hội văn minh; nhận biết sự tác động của thuật toán (AI) lên quyền tự quyết.",
+    "nls_hoat_dong": "Trải nghiệm truy cập và sử dụng một tính năng trên diễn đàn lớp.",
+    "ai_hoat_dong": "Phân tích cách Facebook/Youtube dùng thuật toán AI đề xuất video liên tục để thao túng thời gian."
+  },
+  "5": {
+    "ma_nls": "7.TC1.2.5",
+    "mo_ta_nls": "Làm rõ được các chuẩn mực hành vi thường xuyên và được xác định rõ ràng cũng như bí quyết sử dụng công nghệ số và tương tác trong môi trường số.",
+    "ma_ai": "7.B2.1",
+    "mo_ta_ai": "Nêu được một số tiêu chí đơn giản (dựa trên các nguyên tắc đạo đức) để đánh giá mức độ phù hợp, an toàn của một ứng dụng AI.",
+    "muc_tieu_chung": "Tuân thủ chuẩn mực đạo đức số; biết dùng các tiêu chí an toàn để đánh giá thông tin do AI tạo ra.",
+    "nls_hoat_dong": "Tra cứu các đường dây nóng hoặc hướng dẫn xử lý khi bị bắt nạt qua mạng.",
+    "ai_hoat_dong": "Đánh giá một đoạn tư vấn tự động do Chatbot viết xem có vi phạm tiêu chuẩn an toàn không."
+  },
+  "6": {
+    "ma_nls": "7.TC1.3.1",
+    "mo_ta_nls": "Chỉ ra được cách tạo và chỉnh sửa nội dung có khái niệm cụ thể và mang tính phổ thông bằng những định dạng rõ ràng, phổ biến.",
+    "ma_ai": "7.C4.1",
+    "mo_ta_ai": "Phân tích được các vấn đề đạo đức có thể nảy sinh từ dữ liệu huấn luyện AI (ví dụ: dữ liệu thiếu đa dạng dẫn đến phân biệt đối xử).",
+    "muc_tieu_chung": "Khai thác hiệu quả bảng tính xử lý số liệu; nhận biết rủi ro thiên vị của AI nếu dữ liệu sai lệch.",
+    "nls_hoat_dong": "Thực hành tạo bảng, nhập liệu và dùng hàm SUM, AVERAGE tính điểm.",
+    "ai_hoat_dong": "Thảo luận đạo đức dữ liệu: Nếu bảng khảo sát chỉ lấy ý kiến nam sinh, AI sẽ đưa ra kết quả lệch lạc thế nào?"
+  },
+  "7": {
+    "ma_nls": "7.TC1.3.1",
+    "mo_ta_nls": "Chỉ ra được cách tạo và chỉnh sửa nội dung có khái niệm cụ thể và mang tính phổ thông bằng những định dạng rõ ràng, phổ biến.",
+    "ma_ai": "7.C4.1",
+    "mo_ta_ai": "Phân tích được các vấn đề đạo đức có thể nảy sinh từ dữ liệu huấn luyện AI.",
+    "muc_tieu_chung": "Khai thác hiệu quả bảng tính xử lý số liệu; nhận biết rủi ro thiên vị của AI nếu dữ liệu sai lệch.",
+    "nls_hoat_dong": "Thực hành tạo bảng, nhập liệu và dùng hàm SUM, AVERAGE tính điểm.",
+    "ai_hoat_dong": "Thảo luận đạo đức dữ liệu: Nếu bảng khảo sát chỉ lấy ý kiến nam sinh, AI sẽ đưa ra kết quả lệch lạc thế nào?"
+  },
+  "8": {
+    "ma_nls": "7.TC1.3.1",
+    "mo_ta_nls": "Chỉ ra được cách tạo và chỉnh sửa nội dung có khái niệm cụ thể và mang tính phổ thông bằng những định dạng rõ ràng, phổ biến.",
+    "ma_ai": "7.C4.1",
+    "mo_ta_ai": "Phân tích được các vấn đề đạo đức có thể nảy sinh từ dữ liệu huấn luyện AI.",
+    "muc_tieu_chung": "Khai thác hiệu quả bảng tính xử lý số liệu; nhận biết rủi ro thiên vị của AI nếu dữ liệu sai lệch.",
+    "nls_hoat_dong": "Thực hành tạo bảng, nhập liệu và dùng hàm SUM, AVERAGE tính điểm.",
+    "ai_hoat_dong": "Thảo luận đạo đức dữ liệu: Nếu bảng khảo sát chỉ lấy ý kiến nam sinh, AI sẽ đưa ra kết quả lệch lạc thế nào?"
+  },
+  "9": {
+    "ma_nls": "7.TC1.3.1",
+    "mo_ta_nls": "Chỉ ra được cách tạo và chỉnh sửa nội dung có khái niệm cụ thể và mang tính phổ thông bằng những định dạng rõ ràng, phổ biến.",
+    "ma_ai": "7.C4.1",
+    "mo_ta_ai": "Phân tích được các vấn đề đạo đức có thể nảy sinh từ dữ liệu huấn luyện AI.",
+    "muc_tieu_chung": "Khai thác hiệu quả bảng tính xử lý số liệu; nhận biết rủi ro thiên vị của AI nếu dữ liệu sai lệch.",
+    "nls_hoat_dong": "Thực hành tạo bảng, nhập liệu và dùng hàm SUM, AVERAGE tính điểm.",
+    "ai_hoat_dong": "Thảo luận đạo đức dữ liệu: Nếu bảng khảo sát chỉ lấy ý kiến nam sinh, AI sẽ đưa ra kết quả lệch lạc thế nào?"
+  },
+  "10": {
+    "ma_nls": "7.TC1.3.1",
+    "mo_ta_nls": "Chỉ ra được cách tạo và chỉnh sửa nội dung có khái niệm cụ thể và mang tính phổ thông bằng những định dạng rõ ràng, phổ biến.",
+    "ma_ai": "7.C4.1",
+    "mo_ta_ai": "Phân tích được các vấn đề đạo đức có thể nảy sinh từ dữ liệu huấn luyện AI.",
+    "muc_tieu_chung": "Khai thác hiệu quả bảng tính xử lý số liệu; nhận biết rủi ro thiên vị của AI nếu dữ liệu sai lệch.",
+    "nls_hoat_dong": "Thực hành tạo bảng, nhập liệu và dùng hàm SUM, AVERAGE tính điểm.",
+    "ai_hoat_dong": "Thảo luận đạo đức dữ liệu: Nếu bảng khảo sát chỉ lấy ý kiến nam sinh, AI sẽ đưa ra kết quả lệch lạc thế nào?"
+  },
+  "11": {
+    "ma_nls": "7.TC1.3.1",
+    "mo_ta_nls": "Chỉ ra được cách tạo và chỉnh sửa nội dung có khái niệm cụ thể và mang tính phổ thông bằng những định dạng rõ ràng, phổ biến.",
+    "ma_ai": "7.B3.1",
+    "mo_ta_ai": "Thể hiện được thái độ và cam kết cá nhân trong việc sử dụng AI có trách nhiệm thông qua bài viết, phát biểu hoặc sản phẩm học tập cụ thể.",
+    "muc_tieu_chung": "Sáng tạo bài trình chiếu trực quan; thể hiện thái độ sử dụng AI có trách nhiệm (bản quyền).",
+    "nls_hoat_dong": "Thiết kế bài thuyết trình đa phương tiện trên PowerPoint có chèn ảnh.",
+    "ai_hoat_dong": "Thực hành kỹ năng trích dẫn nguồn minh bạch (ghi rõ hình ảnh tạo bởi Bing AI, văn bản ChatGPT) vào slide."
+  },
+  "12": {
+    "ma_nls": "7.TC1.3.1",
+    "mo_ta_nls": "Chỉ ra được cách tạo và chỉnh sửa nội dung có khái niệm cụ thể và mang tính phổ thông bằng những định dạng rõ ràng, phổ biến.",
+    "ma_ai": "7.B3.1",
+    "mo_ta_ai": "Thể hiện được thái độ và cam kết cá nhân trong việc sử dụng AI có trách nhiệm.",
+    "muc_tieu_chung": "Sáng tạo bài trình chiếu trực quan; thể hiện thái độ sử dụng AI có trách nhiệm (bản quyền).",
+    "nls_hoat_dong": "Thiết kế bài thuyết trình đa phương tiện trên PowerPoint có chèn ảnh.",
+    "ai_hoat_dong": "Thực hành kỹ năng trích dẫn nguồn minh bạch (ghi rõ hình ảnh tạo bởi Bing AI, văn bản ChatGPT) vào slide."
+  },
+  "13": {
+    "ma_nls": "7.TC1.3.2",
+    "mo_ta_nls": "Thảo luận các cách sửa đổi, tinh chỉnh, cải thiện và tích hợp các mục nội dung và thông tin mới được xác định rõ ràng để tạo ra những nội dung và thông tin mới và độc đáo.",
+    "ma_ai": "7.B3.1",
+    "mo_ta_ai": "Thể hiện được thái độ và cam kết cá nhân trong việc sử dụng AI có trách nhiệm.",
+    "muc_tieu_chung": "Sáng tạo bài trình chiếu trực quan; thể hiện thái độ sử dụng AI có trách nhiệm (bản quyền).",
+    "nls_hoat_dong": "Thiết kế bài thuyết trình đa phương tiện trên PowerPoint có chèn ảnh.",
+    "ai_hoat_dong": "Thực hành kỹ năng trích dẫn nguồn minh bạch (ghi rõ hình ảnh tạo bởi Bing AI, văn bản ChatGPT) vào slide."
+  },
+  "14": {
+    "ma_nls": "7.TC1.3.4",
+    "mo_ta_nls": "Liệt kê được các hướng dẫn thông thường và được xác định rõ ràng cho một hệ thống máy tính để giải quyết các vấn đề thường ngày.",
+    "ma_ai": "7.C5.1",
+    "mo_ta_ai": "Nêu được ví dụ về quá trình huấn luyện AI một cách đơn giản.",
+    "muc_tieu_chung": "Vận dụng thuật toán tìm kiếm tuần tự; liên hệ với quá trình hệ thống AI duyệt dữ liệu để nhận diện.",
+    "nls_hoat_dong": "Dùng phần mềm bảng tính tìm kiếm thủ công một giá trị từ trên xuống dưới.",
+    "ai_hoat_dong": "Liên hệ thuật toán này với cách hệ thống AI quét từng điểm ảnh (pixel) để nhận diện khuôn mặt."
+  },
+  "15": {
+    "ma_nls": "7.TC1.3.4",
+    "mo_ta_nls": "Liệt kê được các hướng dẫn thông thường và được xác định rõ ràng cho một hệ thống máy tính để giải quyết các vấn đề thường ngày.",
+    "ma_ai": "7.C5.2",
+    "mo_ta_ai": "Trình bày và phân biệt được ba phương pháp học máy cơ bản (học có giám sát, học không giám sát, học tăng cường).",
+    "muc_tieu_chung": "Hiểu sự tối ưu của tìm kiếm nhị phân, làm quen phương pháp chia để trị trong thuật toán AI.",
+    "nls_hoat_dong": "Thực hành trò chơi tìm số bí mật trên máy tính bằng cách chia đôi khoảng.",
+    "ai_hoat_dong": "Thảo luận việc các phương pháp học máy (Machine Learning) dùng thuật toán để rút ngắn thời gian xử lý."
+  },
+  "16": {
+    "ma_nls": "7.TC1.3.4",
+    "mo_ta_nls": "Liệt kê được các hướng dẫn thông thường và được xác định rõ ràng cho một hệ thống máy tính để giải quyết các vấn đề thường ngày.",
+    "ma_ai": "7.C5.2",
+    "mo_ta_ai": "Nêu được một số ứng dụng AI sử dụng các phương pháp học máy.",
+    "muc_tieu_chung": "Vận dụng thuật toán sắp xếp và hiểu cách AI phân loại, gom cụm dữ liệu tự động.",
+    "nls_hoat_dong": "Sử dụng tính năng Sort trong phần mềm bảng tính để sắp xếp điểm số.",
+    "ai_hoat_dong": "So sánh thao tác xếp thủ công với phương pháp \"học không giám sát\" của AI khi tự động gom nhóm."
+  }
+}
