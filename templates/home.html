@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Góc công cụ Tin học</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+         background: #f4f6f8; margin: 0; padding: 0; color: #1f2937; }
+  .wrap { max-width: 760px; margin: 48px auto; padding: 0 20px; }
+  h1 { font-size: 26px; margin-bottom: 4px; text-align: center; }
+  p.sub { color: #6b7280; margin-top: 0; margin-bottom: 36px; font-size: 15px; text-align: center; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: #fff; border-radius: 14px; padding: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+          text-decoration: none; color: inherit; display: block; transition: transform .15s, box-shadow .15s; }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 6px 16px rgba(0,0,0,0.12); }
+  .card .icon { font-size: 32px; margin-bottom: 10px; }
+  .card h3 { margin: 0 0 6px 0; font-size: 17px; }
+  .card p { margin: 0; font-size: 13px; color: #6b7280; line-height: 1.5; }
+  .badge { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 20px;
+           margin-left: 6px; font-weight: 600; vertical-align: middle; }
+  .badge.internal { background: #dbeafe; color: #1d4ed8; }
+  .badge.external { background: #fef3c7; color: #92400e; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>🎓 Góc công cụ Tin học</h1>
+  <p class="sub">Chọn một công cụ bên dưới để bắt đầu</p>
+
+  <div class="grid">
+    <a class="card" href="{{ url_for('tich_hop') }}">
+      <div class="icon">🧩</div>
+      <h3>Tích hợp NLS &amp; AI vào giáo án <span class="badge internal">Nội bộ</span></h3>
+      <p>Tự động chèn mục tiêu, mã năng lực số/AI và nội dung HSKT vào giáo án Tin học 6–9.</p>
+    </a>
+
+    <a class="card" href="{{ url_for('cham_diem') }}">
+      <div class="icon">📝</div>
+      <h3>Chấm điểm thực hành Word <span class="badge internal">Nội bộ</span></h3>
+      <p>Chấm tự động bài thực hành soạn thảo văn bản của học sinh theo tiêu chí tự đặt.</p>
+    </a>
+
+    <a class="card" href="https://gemini.google.com/share/caf5b845cce9" target="_blank" rel="noopener">
+      <div class="icon">🎮</div>
+      <h3>Game Nghiêng đầu <span class="badge external">Liên kết ngoài</span></h3>
+      <p>Trò chơi ôn tập tương tác — mở trong tab mới.</p>
+    </a>
+
+    <a class="card" href="https://claude.ai/public/artifacts/600b6c9c-ee68-4d7f-98be-2fe878dcb3b4" target="_blank" rel="noopener">
+      <div class="icon">📐</div>
+      <h3>Luyện căn chỉnh văn bản (NĐ 30) <span class="badge external">Liên kết ngoài</span></h3>
+      <p>Bài luyện tập căn chỉnh văn bản theo Nghị định 30 — mở trong tab mới.</p>
+    </a>
+  </div>
+</div>
+</body>
+</html>

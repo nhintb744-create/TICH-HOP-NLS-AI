@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hệ Thống Chấm Điểm Soạn Thảo Văn Bản</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<style>
+  body{font-family:Arial,sans-serif;background:#f4f7f6;padding:20px}
+  .container{max-width:900px;margin:0 auto;background:#fff;padding:30px;border-radius:8px;box-shadow:0 4px 10px rgba(0,0,0,.1)}
+  h2{color:#1a73e8;text-align:center;margin-bottom:28px;font-size:26px;font-weight:bold}
+  .row{display:flex;gap:20px;margin-bottom:20px}
+  .col{flex:1}.col-sm{width:200px;flex:none}
+  label{font-weight:bold;display:block;margin-bottom:8px;color:#333;font-size:15px}
+  input[type=text],select{width:100%;padding:10px;border:1px solid #ccc;border-radius:5px;font-size:15px;box-sizing:border-box}
+  .criteria-box{background:#fffde7;border:1px solid #ffd54f;padding:20px;border-radius:8px;margin-bottom:24px}
+  .box-lbl{color:#e65100;font-size:15px;font-weight:bold;margin-bottom:4px}
+  .box-hint{font-size:12px;color:#888;margin-bottom:12px}
+  textarea{width:100%;height:220px;border:1px solid #aaa;border-radius:5px;padding:13px;font-family:'Courier New',monospace;font-size:14px;box-sizing:border-box;resize:vertical;line-height:1.8;transition:all .2s}
+  textarea:disabled{background:#f5f5f5;color:#777;border-color:#ddd;cursor:not-allowed}
+  .acts{display:flex;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
+  .btn-lock{background:#1a73e8;color:#fff;border:none;padding:10px 22px;border-radius:6px;font-size:14px;font-weight:bold;cursor:pointer}
+  .btn-lock:hover{background:#1557b0}
+  .btn-unlock{display:none;background:#f57c00;color:#fff;border:none;padding:10px 20px;border-radius:6px;font-size:14px;font-weight:bold;cursor:pointer}
+  .btn-unlock:hover{background:#e65100}
+  .status-lbl{font-size:13px;color:#555}
+  .status-lbl.locked{color:#2e7d32;font-weight:bold}
+  #rules-ok{display:none;margin-top:12px;background:#f1f8ff;border:1px solid #c8e1ff;border-radius:6px;padding:12px 14px;font-size:13px}
+  #rules-ok strong{color:#1a73e8}
+  .chip{display:inline-flex;align-items:center;gap:5px;background:#e8f0fe;border:1px solid #c5d8fc;color:#1a56cc;border-radius:20px;padding:4px 11px;font-size:12px;margin:3px 3px 0 0}
+  .chip.bad{background:#ffebee;border-color:#ffcdd2;color:#c62828}
+  .chip-icon{font-size:13px}
+  #upload-section{display:none}
+  #upload-section.on{display:block}
+  .upload-label{font-weight:bold;margin-bottom:6px;display:block;font-size:15px;color:#333}
+  .upload-box{border:2px dashed #1a73e8;padding:14px;border-radius:5px;background:#fff;margin-bottom:22px}
+  .upload-box input{font-size:15px}
+  .btn-submit{background:#1a73e8;color:#fff;border:none;padding:14px;width:100%;font-size:18px;font-weight:bold;border-radius:8px;cursor:pointer;transition:background .3s}
+  .btn-submit:hover{background:#1557b0}
+  .btn-submit:disabled{background:#999;cursor:not-allowed}
+  #error-box{display:none;background:#ffebee;border-left:5px solid #c62828;color:#c62828;padding:14px;margin-top:16px;border-radius:4px;font-size:14px}
+  #result-section{display:none;margin-top:36px;border-top:2px solid #eee;padding-top:28px}
+  .score-summary{background:#e8f0fe;padding:20px;border-radius:8px;text-align:center;font-size:22px;font-weight:bold;color:#1a73e8;margin-bottom:22px}
+  .rtable{width:100%;border-collapse:collapse}
+  .rtable th,.rtable td{border:1px solid #ddd;padding:11px 12px;text-align:left;font-size:14px;vertical-align:top}
+  .rtable th{background:#f8f9fa}
+  .tc{text-align:center}
+  .bp{background:#e8f5e9;color:#2e7d32;padding:5px 9px;border-radius:4px;font-weight:bold}
+  .bf{background:#ffebee;color:#c62828;padding:5px 9px;border-radius:4px;font-weight:bold}
+</style>
+</head>
+<body>
+<div class="container">
+  <h2>📝 Hệ Thống Chấm Điểm Soạn Thảo Văn Bản</h2>
+  <div class="row">
+    <div class="col">
+      <label>Họ và tên học sinh:</label>
+      <input type="text" id="studentName" placeholder="Ví dụ: Nguyễn Văn A">
+    </div>
+    <div class="col-sm">
+      <label>Lớp:</label>
+      <select id="studentClass">
+        <option>9/1</option><option>9/2</option><option>9/3</option><option selected>9/4</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="criteria-box">
+    <div class="box-lbl">⚙️ Nhập tiêu chí &amp; điểm số:</div>
+    <div class="box-hint">Mỗi dòng một tiêu chí, cách điểm bằng dấu <strong>-</strong>. Hệ thống tự nhận diện yêu cầu.</div>
+    <textarea id="criteriaText" placeholder="Ví dụ:&#10;font Times New Roman - 2&#10;cỡ chữ 14pt - 1&#10;tiêu đề căn giữa in đậm - 2&#10;giãn dòng 1.5 - 1&#10;lề trái 3cm - 1&#10;có bảng biểu - 1&#10;chèn hình ảnh - 1&#10;thay VN thành Việt Nam - 2"></textarea>
+    <div class="acts">
+      <button class="btn-lock" id="btnLock" onclick="lockCriteria()">💾 Lưu &amp; Khoá tiêu chí</button>
+      <button class="btn-unlock" id="btnUnlock" onclick="unlockCriteria()">🔓 Mở khoá để sửa</button>
+      <span class="status-lbl" id="lockStatus">✏️ Đang soạn tiêu chí...</span>
+    </div>
+    <div id="rules-ok">
+      <strong>✅ Hệ thống đã nhận diện được:</strong>
+      <div id="rules-chips" style="margin-top:7px"></div>
+    </div>
+  </div>
+
+  <div id="upload-section">
+    <label class="upload-label">Tải file bài làm (.docx):</label>
+    <div class="upload-box"><input type="file" id="fileUpload" accept=".docx"></div>
+    <button id="btnSubmit" class="btn-submit" onclick="gradeDocument()">🔍 Quét File &amp; Chấm Điểm</button>
+  </div>
+  <div id="error-box"></div>
+  <div id="result-section">
+    <div class="score-summary">Tổng điểm: <span id="totalFinalScore">0</span> / <span id="maxScoreTarget">10</span> đ</div>
+    <h3 style="color:#333;margin-bottom:14px">Bảng rà soát chi tiết:</h3>
+    <table class="rtable">
+      <thead><tr><th>Tiêu chí</th><th class="tc" style="width:80px">Tối Đa</th><th class="tc" style="width:80px">Tỷ Lệ</th><th class="tc" style="width:80px">Điểm</th><th>Chi tiết</th></tr></thead>
+      <tbody id="resultBody"></tbody>
+    </table>
+  </div>
+</div>
+<script>
+// ═══════════════════════════════════════════════════════
+// DỮ LIỆU THAM CHIẾU
+// ═══════════════════════════════════════════════════════
+const COLOR_NAMES = {
+  'đỏ':'FF0000','red':'FF0000','crimson':'DC143C','đỏ tươi':'DC143C','đỏ đậm':'800000','maroon':'800000',
+  'xanh lá':'00B050','xanh lá cây':'00B050','xanh lá đậm':'006400','green':'008000','lá':'00B050',
+  'xanh lam':'0070C0','xanh dương':'0070C0','blue':'0000FF','navy':'000080','xanh đậm':'003399',
+  'xanh':'0070C0','xanh nhạt':'00B0F0','cyan':'00B0F0','teal':'008080',
+  'vàng':'FFC000','yellow':'FFFF00','gold':'FFD700','vàng kim':'FFD700','vàng nhạt':'FFFF99',
+  'cam':'ED7D31','orange':'FF6600','da cam':'ED7D31',
+  'tím':'7030A0','purple':'7030A0','violet':'7030A0','tím nhạt':'9966CC',
+  'hồng':'FF69B4','pink':'FF69B4','hồng nhạt':'FFB6C1','fuchsia':'FF00FF',
+  'đen':'000000','black':'000000',
+  'trắng':'FFFFFF','white':'FFFFFF',
+  'xám':'808080','gray':'808080','grey':'808080','xám đậm':'595959','xám nhạt':'D9D9D9','silver':'C0C0C0',
+  'nâu':'A0522D','brown':'A0522D','nâu đỏ':'C05000','tan':'D2B48C',
+};
+
+const HL_NAMES = {
+  'vàng':'yellow','yellow':'yellow','vàng nhạt':'yellow',
+  'xanh lá':'green','lá':'green','green':'green',
+  'xanh lam':'cyan','xanh nhạt':'cyan','cyan':'cyan',
+  'xanh dương':'blue','blue':'blue',
+  'đỏ':'red','red':'red',
+  'hồng':'magenta','pink':'magenta','magenta':'magenta',
+  'tím':'magenta',
+  'cam':'darkYellow','da cam':'darkYellow',
+  'xám':'darkGray','gray':'darkGray','grey':'darkGray','xám nhạt':'lightGray',
+  'trắng':'white','white':'white',
+  'đen':'black','black':'black',
+};
+
+const FONT_MAP = {
+  'times new roman':'times new roman','times':'times new roman','tnr':'times new roman','time new roman':'times new roman',
+  'arial':'arial','helvetica':'arial',
+  'calibri':'calibri','calibri light':'calibri light',
+  'verdana':'verdana',
+  'tahoma':'tahoma',
+  'courier new':'courier new','courier':'courier new',
+  'georgia':'georgia',
+  'trebuchet ms':'trebuchet ms','trebuchet':'trebuchet ms',
+  'garamond':'garamond',
+  'palatino linotype':'palatino linotype','palatino':'palatino linotype',
+  'century schoolbook':'century schoolbook','century':'century',
+  'comic sans ms':'comic sans ms','comic sans':'comic sans ms',
+  'impact':'impact','franklin gothic':'franklin gothic medium',
+  'lucida sans unicode':'lucida sans unicode','lucida sans':'lucida sans unicode','lucida':'lucida sans unicode',
+  'bookman old style':'bookman old style','book antiqua':'book antiqua',
+  'arial narrow':'arial narrow','arial black':'arial black',
+  'cambria':'cambria','cambria math':'cambria math',
+  'consolas':'consolas','monaco':'monaco',
+  'helvetica neue':'helvetica neue',
+};
+
+function resolveFont(txt) {
+  const lo = txt.toLowerCase().trim().replace(/\s+/g,' ');
+  if (FONT_MAP[lo]) return FONT_MAP[lo];
+  for (const [k,v] of Object.entries(FONT_MAP)) {
+    if (lo.includes(k) || k.includes(lo)) return v;
+  }
+  // Trả về nguyên bản nhưng lowercase để khớp với OOXML
+  return lo;
+}
+
+function resolveColor(txt) {
+  const lo = txt.toLowerCase().trim()
+    .replace(/^màu\s*/,'').replace(/^chữ\s*/,'').replace(/\s*đậm$/,'')
+    .replace(/^của\s*/,'').trim();
+  // Khớp trực tiếp
+  if (COLOR_NAMES[lo]) return COLOR_NAMES[lo];
+  // Khớp một phần
+  for (const [k,v] of Object.entries(COLOR_NAMES)) {
+    if (lo === k || lo.startsWith(k) || k.startsWith(lo)) return v;
+  }
+  return null;
+}
+
+function resolveHL(txt) {
+  const lo = txt.toLowerCase().trim()
+    .replace(/^màu\s*/,'').replace(/^nền\s*/,'').replace(/^highlight\s*/,'').trim();
+  if (HL_NAMES[lo]) return HL_NAMES[lo];
+  for (const [k,v] of Object.entries(HL_NAMES)) {
+    if (lo === k || lo.startsWith(k)) return v;
+  }
+  return null;
+}
+
+// ═══════════════════════════════════════════════════════
+// BỘ NHẬN DIỆN TIÊU CHÍ (100% offline, không API)
+// ═══════════════════════════════════════════════════════
+
+// Biểu tượng cho từng nhóm
+const TYPE_ICON = {
+  font:'🔤', fontSize:'🔡', bold:'𝐁', italic:'𝐼', underline:'U̲', strikethrough:'S̶',
+  fontColor:'🎨', highlight:'🖊️', superscript:'ˣ', subscript:'ₓ',
+  align:'≡', lineSpacing:'↕', spacingAfter:'⬇', spacingBefore:'⬆',
+  indentLeft:'→', indentRight:'←', indentFirstLine:'⇥',
+  marginLeft:'◧', marginRight:'◨', marginTop:'◩', marginBottom:'◪',
+  paperSize:'📄', orientation:'🔄',
+  header:'⬆📄', footer:'⬇📄', pageNumber:'#',
+  hasTable:'⊞', tableBorder:'⊟', tableBgColor:'🟦', tableMerge:'⊠', tableRowCol:'📊',
+  hasImage:'🖼️', imageWrap:'🔳', imageSize:'📐',
+  findReplace:'🔁', wordCount:'📝',
+  titleBold:'𝐓', titleItalic:'𝑇', titleUnderline:'T̲', titleAlign:'≡T',
+  titleFont:'🔤T', titleFontSize:'🔡T', titleColor:'🎨T', titleCombo:'✨T',
+  unknown:'❓',
+};
+
+function detectRule(name) {
+  // Chuẩn hoá: lowercase, xoá dấu nháy, chuẩn khoảng trắng
+  const lo = name.toLowerCase()
+    .replace(/["""''«»`]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  const icon = t => TYPE_ICON[t] || '•';
+
+  // ────────────────────────────────────────────────
+  // NHÓM 1: ĐỊNH DẠNG KÝ TỰ (Character Formatting)
+  // ────────────────────────────────────────────────
+
+  // FONT NAME — "font Times New Roman", "phông Arial", "kiểu chữ Calibri"
+  const fontM = lo.match(/(?:font chữ|font|phông chữ|phông|typeface|kiểu chữ|loại font|loại chữ)[\s:]+(.+)/);
+  if (fontM) {
+    const fn = resolveFont(fontM[1].trim());
+    return { type:'font', fontName:fn, label:`${icon('font')} Font: ${fn}` };
+  }
+
+  // FONT SIZE — "cỡ chữ 14pt", "size 12", "kích thước chữ 13"
+  const sizeM = lo.match(/(?:cỡ chữ|kích thước chữ|kích cỡ chữ|size chữ|font size|cỡ font|cỡ|size)[\s:]*(\d+(?:[.,]\d+)?)\s*(?:pt|point|px)?(?!\s*cm)/);
+  if (sizeM) {
+    const pt = parseFloat(sizeM[1].replace(',','.'));
+    return { type:'fontSize', halfPoints:Math.round(pt*2), label:`${icon('fontSize')} Cỡ chữ: ${pt}pt` };
+  }
+  // "14pt" đứng đầu dòng
+  const sizeAlone = lo.match(/^(\d+(?:[.,]\d+)?)\s*(?:pt|point)\b/);
+  if (sizeAlone) {
+    const pt = parseFloat(sizeAlone[1].replace(',','.'));
+    return { type:'fontSize', halfPoints:Math.round(pt*2), label:`${icon('fontSize')} Cỡ chữ: ${pt}pt` };
+  }
+
+  // IN ĐẬM — "in đậm", "bold", "chữ đậm" (không phải tiêu đề)
+  if (lo.match(/\b(?:in đậm|bôi đậm|chữ đậm|bold|đậm)\b/) && !lo.match(/tiêu đề|tựa đề|heading/)) {
+    return { type:'bold', label:`${icon('bold')} In đậm` };
+  }
+
+  // IN NGHIÊNG
+  if (lo.match(/\b(?:in nghiêng|chữ nghiêng|italic|nghiêng)\b/) && !lo.match(/tiêu đề|tựa đề/)) {
+    return { type:'italic', label:`${icon('italic')} In nghiêng` };
+  }
+
+  // GẠCH CHÂN
+  if (lo.match(/\b(?:gạch chân|underline|gạch dưới|chân chữ)\b/) && !lo.match(/tiêu đề|tựa đề/)) {
+    return { type:'underline', label:`${icon('underline')} Gạch chân` };
+  }
+
+  // GẠCH NGANG (strikethrough)
+  if (lo.match(/\b(?:gạch ngang|strikethrough|gạch giữa|gạch xuyên|strike)\b/)) {
+    return { type:'strikethrough', label:`${icon('strikethrough')} Gạch ngang` };
+  }
+
+  // CHỈ SỐ TRÊN (superscript)
+  if (lo.match(/\b(?:chỉ số trên|superscript|mũ trên|số mũ|sup)\b/)) {
+    return { type:'superscript', label:`${icon('superscript')} Chỉ số trên` };
+  }
+
+  // CHỈ SỐ DƯỚI (subscript)
+  if (lo.match(/\b(?:chỉ số dưới|subscript|chỉ số|sub)\b/)) {
+    return { type:'subscript', label:`${icon('subscript')} Chỉ số dưới` };
+  }
+
+  // MÀU CHỮ — "màu chữ đỏ", "chữ màu xanh", "tô màu chữ vàng", "font color"
+  const colorM = lo.match(/(?:màu chữ|chữ màu|màu văn bản|màu ký tự|màu text|tô màu chữ|color chữ|font color|màu của chữ|màu chữ là|màu là)[\s:]+(.+)/);
+  if (colorM) {
+    const hex = resolveColor(colorM[1]);
+    if (hex) return { type:'fontColor', colorHex:hex, label:`${icon('fontColor')} Màu chữ: ${colorM[1].trim()}` };
+  }
+  // "chữ đỏ", "văn bản màu xanh" — dạng rút gọn
+  const colorShort = lo.match(/(?:^chữ|văn bản|ký tự)\s+(?:màu\s+)?(\S+(?:\s+(?:lá|lam|đậm|nhạt|dương))?)\s*$/);
+  if (colorShort) {
+    const hex = resolveColor(colorShort[1]);
+    if (hex) return { type:'fontColor', colorHex:hex, label:`${icon('fontColor')} Màu chữ: ${colorShort[1]}` };
+  }
+
+  // HIGHLIGHT / TÔ NỀN — "tô vàng", "highlight xanh", "màu nền chữ đỏ"
+  const hlM = lo.match(/(?:tô nền|màu nền chữ|màu nền|highlight chữ|highlight|nền chữ|tô màu nền)[\s:]+(.+)/);
+  if (hlM) {
+    const hl = resolveHL(hlM[1]);
+    if (hl) return { type:'highlight', hlWord:hl, label:`${icon('highlight')} Highlight: ${hlM[1].trim()}` };
+  }
+  // "tô vàng", "tô đỏ" — dạng rút gọn
+  const hlShort = lo.match(/^tô\s+(\S+(?:\s+(?:lá|lam|đậm|nhạt))?)\s*$/);
+  if (hlShort) {
+    const hl = resolveHL(hlShort[1]);
+    if (hl) return { type:'highlight', hlWord:hl, label:`${icon('highlight')} Highlight: ${hlShort[1]}` };
+  }
+
+  // ────────────────────────────────────────────────
+  // NHÓM 2: ĐỊNH DẠNG ĐOẠN (Paragraph Formatting)
+  // ────────────────────────────────────────────────
+
+  // CĂN LỀ ĐOẠN — không phải tiêu đề
+  if (!lo.match(/tiêu đề|tựa đề|heading/)) {
+    if (lo.match(/\b(?:căn giữa|canh giữa|center|giữa trang)\b/))
+      return { type:'align', alignment:'center', label:`${icon('align')} Căn giữa` };
+    if (lo.match(/\b(?:căn phải|canh phải|right|align right)\b/))
+      return { type:'align', alignment:'right', label:`${icon('align')} Căn phải` };
+    if (lo.match(/\b(?:căn đều|canh đều|justify|hai bên|căn thẳng|2 bên|đều hai bên)\b/))
+      return { type:'align', alignment:'both', label:`${icon('align')} Căn đều hai bên` };
+    if (lo.match(/\b(?:căn trái|canh trái|left|align left)\b/))
+      return { type:'align', alignment:'left', label:`${icon('align')} Căn trái` };
+  }
+
+  // GIÃN DÒNG — "giãn dòng 1.5", "cách dòng 2", "line spacing"
+  const lsM = lo.match(/(?:giãn dòng|cách dòng|khoảng cách dòng|line spacing|giãn hàng|spacing dòng)[\s:]+(\d+(?:[.,]\d+)?)/);
+  if (lsM) {
+    const val = parseFloat(lsM[1].replace(',','.'));
+    return { type:'lineSpacing', lineVal:Math.round(val*240), label:`${icon('lineSpacing')} Giãn dòng: ${val}` };
+  }
+  if (lo.match(/\b(?:dòng đơn|single spacing|single line)\b/))
+    return { type:'lineSpacing', lineVal:240, label:`${icon('lineSpacing')} Giãn dòng: đơn (1)` };
+  if (lo.match(/\b(?:dòng đôi|double spacing|double line)\b/))
+    return { type:'lineSpacing', lineVal:480, label:`${icon('lineSpacing')} Giãn dòng: đôi (2)` };
+  if (lo.match(/\b1[.,]5\s*(?:dòng|line)?\b/) && lo.match(/giãn|cách|spacing/))
+    return { type:'lineSpacing', lineVal:360, label:`${icon('lineSpacing')} Giãn dòng: 1.5` };
+
+  // SPACING AFTER — "giãn đoạn sau 12pt", "cách đoạn dưới 6pt"
+  const spAfM = lo.match(/(?:giãn đoạn sau|cách đoạn sau|khoảng cách sau đoạn|spacing after|cách đoạn dưới|space after|after paragraph|sau đoạn)[\s:]*(\d+(?:[.,]\d+)?)\s*(?:pt|point)?/);
+  if (spAfM) {
+    const pt = parseFloat(spAfM[1].replace(',','.'));
+    return { type:'spacingAfter', twips:Math.round(pt*20), label:`${icon('spacingAfter')} Cách đoạn sau: ${pt}pt` };
+  }
+
+  // SPACING BEFORE — "giãn đoạn trước 6pt"
+  const spBeM = lo.match(/(?:giãn đoạn trước|cách đoạn trên|khoảng cách trước đoạn|spacing before|space before|before paragraph|trước đoạn)[\s:]*(\d+(?:[.,]\d+)?)\s*(?:pt|point)?/);
+  if (spBeM) {
+    const pt = parseFloat(spBeM[1].replace(',','.'));
+    return { type:'spacingBefore', twips:Math.round(pt*20), label:`${icon('spacingBefore')} Cách đoạn trước: ${pt}pt` };
+  }
+
+  // GIÃN ĐOẠN chung (không rõ before/after → mặc định after)
+  const spGenM = lo.match(/(?:giãn đoạn|cách đoạn|paragraph spacing|khoảng cách đoạn)[\s:]*(\d+(?:[.,]\d+)?)\s*(?:pt|point)?/);
+  if (spGenM) {
+    const pt = parseFloat(spGenM[1].replace(',','.'));
+    return { type:'spacingAfter', twips:Math.round(pt*20), label:`${icon('spacingAfter')} Cách đoạn: ${pt}pt` };
+  }
+
+  // THỤT LỀ TRÁI (indent left)
+  const indLM = lo.match(/(?:thụt lề trái|indent trái|indent left|thụt đầu đoạn trái|lề trong trái)[\s:]*(\d+(?:[.,]\d+)?)\s*(?:cm|pt)?/);
+  if (indLM) {
+    const cm = parseFloat(indLM[1].replace(',','.'));
+    const twips = lo.includes('pt') ? Math.round(cm*20) : Math.round(cm*567);
+    return { type:'indentLeft', twips, label:`${icon('indentLeft')} Thụt lề trái: ${cm}${lo.includes('pt')?'pt':'cm'}` };
+  }
+
+  // THỤT LỀ PHẢI
+  const indRM = lo.match(/(?:thụt lề phải|indent phải|indent right|lề trong phải)[\s:]*(\d+(?:[.,]\d+)?)\s*(?:cm|pt)?/);
+  if (indRM) {
+    const cm = parseFloat(indRM[1].replace(',','.'));
+    const twips = lo.includes('pt') ? Math.round(cm*20) : Math.round(cm*567);
+    return { type:'indentRight', twips, label:`${icon('indentRight')} Thụt lề phải: ${cm}${lo.includes('pt')?'pt':'cm'}` };
+  }
+
+  // THỤT DÒNG ĐẦU (first line indent)
+  const indFLM = lo.match(/(?:thụt dòng đầu|first line|thụt đầu dòng|indent dòng đầu)[\s:]*(\d+(?:[.,]\d+)?)\s*(?:cm|pt)?/);
+  if (indFLM) {
+    const cm = parseFloat(indFLM[1].replace(',','.'));
+    const twips = lo.includes('pt') ? Math.round(cm*20) : Math.round(cm*567);
+    return { type:'indentFirstLine', twips, label:`${icon('indentFirstLine')} Thụt đầu dòng: ${cm}${lo.includes('pt')?'pt':'cm'}` };
+  }
+
+  // ────────────────────────────────────────────────
+  // NHÓM 3: ĐỊNH DẠNG TRANG (Page Setup)
+  // ────────────────────────────────────────────────
+
+  // LỀ TRANG — "lề trái 3cm", "margin phải 2cm"
+  const marM = lo.match(/(?:lề|margin)\s*(trái|phải|trên|dưới|left|right|top|bottom)[\s:]*(\d+(?:[.,]\d+)?)\s*(?:cm)?/);
+  if (marM) {
+    const sideMap = {trái:'marginLeft',left:'marginLeft',phải:'marginRight',right:'marginRight',trên:'marginTop',top:'marginTop',dưới:'marginBottom',bottom:'marginBottom'};
+    const cm = parseFloat(marM[2].replace(',','.'));
+    const t = sideMap[marM[1]] || 'marginLeft';
+    return { type:t, cm, label:`${icon(t)} Lề ${marM[1]}: ${cm}cm` };
+  }
+  // "lề 2cm" — không rõ bên, hiểu là lề trái
+  const marSimM = lo.match(/^lề[\s:]*(\d+(?:[.,]\d+)?)\s*cm/);
+  if (marSimM) {
+    const cm = parseFloat(marSimM[1].replace(',','.'));
+    return { type:'marginLeft', cm, label:`${icon('marginLeft')} Lề: ${cm}cm` };
+  }
+
+  // KHỔ GIẤY — "khổ A4", "A4", "paper size A3"
+  const paperM = lo.match(/(?:khổ giấy|paper size|kích thước giấy|cỡ giấy|khổ)[\s:]*([a-z0-9]+)/);
+  if (paperM) {
+    const s = paperM[1]; // a4, a3, a5, letter...
+    if (s.match(/^a[345]|letter|legal|b5/))
+      return { type:'paperSize', size:s, label:`${icon('paperSize')} Khổ ${s.toUpperCase()}` };
+  }
+  if (lo.match(/\b(a4|a3|a5|letter|legal|b5)\b/)) {
+    const s = lo.match(/\b(a4|a3|a5|letter|legal|b5)\b/)[1];
+    return { type:'paperSize', size:s, label:`${icon('paperSize')} Khổ ${s.toUpperCase()}` };
+  }
+
+  // HƯỚNG TRANG — "hướng ngang", "landscape", "hướng đứng", "portrait"
+  if (lo.match(/\b(?:hướng ngang|chiều ngang|nằm ngang|landscape|xoay ngang)\b/))
+    return { type:'orientation', dir:'landscape', label:`${icon('orientation')} Hướng: ngang` };
+  if (lo.match(/\b(?:hướng đứng|chiều đứng|hướng dọc|portrait|xoay dọc)\b/))
+    return { type:'orientation', dir:'portrait', label:`${icon('orientation')} Hướng: đứng` };
+  const orientM = lo.match(/(?:hướng giấy|hướng trang|chiều trang|orientation)[\s:]+(\S+)/);
+  if (orientM)
+    return { type:'orientation', dir: orientM[1].match(/ngang|land/) ? 'landscape' : 'portrait', label:`${icon('orientation')} Hướng trang` };
+
+  // ────────────────────────────────────────────────
+  // NHÓM 4: ĐẦU TRANG / CHÂN TRANG / SỐ TRANG
+  // ────────────────────────────────────────────────
+
+  if (lo.match(/\b(?:số trang|đánh số trang|page number|đánh số|số thứ tự trang|page num|numbering)\b/))
+    return { type:'pageNumber', label:`${icon('pageNumber')} Đánh số trang` };
+
+  if (lo.match(/\b(?:header|đầu trang|tiêu đề trang|đầu mỗi trang)\b/) && !lo.match(/tiêu đề bài|tựa đề bài/))
+    return { type:'header', label:`${icon('header')} Đầu trang (header)` };
+
+  if (lo.match(/\b(?:footer|chân trang|cuối trang|cuối mỗi trang)\b/))
+    return { type:'footer', label:`${icon('footer')} Chân trang (footer)` };
+
+  // ────────────────────────────────────────────────
+  // NHÓM 5: BẢNG BIỂU (Tables)
+  // ────────────────────────────────────────────────
+
+  // Viền bảng — "bảng có viền", "border bảng", "kẻ khung bảng"
+  if (lo.match(/(?:viền bảng|border bảng|kẻ khung|kẻ viền|đường viền bảng|viền ô)/))
+    return { type:'tableBorder', label:`${icon('tableBorder')} Viền bảng` };
+
+  // Màu nền bảng/ô — "tô màu ô bảng", "nền bảng"
+  if (lo.match(/(?:màu nền bảng|màu nền ô|tô màu ô|background bảng|shading bảng|tô bảng)/)) {
+    // Tìm màu
+    const colorM2 = lo.match(/(?:màu nền bảng|màu nền ô|tô màu ô|background bảng|shading bảng|tô bảng)[\s:]+(.+)/);
+    const hex = colorM2 ? resolveColor(colorM2[1]) : null;
+    return { type:'tableBgColor', colorHex:hex||null, label:`${icon('tableBgColor')} Màu nền ô/bảng${hex?' ('+colorM2[1].trim()+')':''}` };
+  }
+
+  // Merge ô — "gộp ô", "merge cells"
+  if (lo.match(/\b(?:gộp ô|merge|hợp nhất ô|trộn ô|span)\b/))
+    return { type:'tableMerge', label:`${icon('tableMerge')} Gộp ô (merge)` };
+
+  // Số hàng/cột bảng — "bảng 3 cột", "bảng 4 hàng 3 cột"
+  const tableRCM = lo.match(/bảng.*?(\d+)\s*(?:hàng|row).*?(\d+)\s*(?:cột|col)|bảng.*?(\d+)\s*(?:cột|col)|bảng.*?(\d+)\s*(?:hàng|row)/);
+  if (tableRCM) {
+    const rows = parseInt(tableRCM[1]||tableRCM[4]||'0')||null;
+    const cols = parseInt(tableRCM[2]||tableRCM[3]||'0')||null;
+    return { type:'tableRowCol', rows, cols, label:`${icon('tableRowCol')} Bảng ${rows?rows+' hàng':''}${cols?' '+cols+' cột':''}` };
+  }
+
+  // Có bảng (chung) — "có bảng biểu", "tạo bảng", "chèn bảng"
+  if (lo.match(/\b(?:bảng biểu|bảng|table|tạo bảng|chèn bảng|có bảng|kẻ bảng|bảng dữ liệu)\b/))
+    return { type:'hasTable', label:`${icon('hasTable')} Có bảng biểu` };
+
+  // ────────────────────────────────────────────────
+  // NHÓM 6: HÌNH ẢNH (Images)
+  // ────────────────────────────────────────────────
+
+  // Căn lề / vị trí ảnh — "ảnh căn giữa", "wrap ảnh"
+  if (lo.match(/(?:wrap ảnh|căn lề ảnh|vị trí ảnh|ảnh nằm|image wrap|text wrap)/))
+    return { type:'imageWrap', label:`${icon('imageWrap')} Vị trí/wrap ảnh` };
+
+  // Có hình ảnh (chung)
+  if (lo.match(/\b(?:hình ảnh|hình|ảnh|ảnh minh họa|ảnh nền|image|picture|photo|chèn ảnh|chèn hình|có ảnh|có hình|minh họa|illustration)\b/))
+    return { type:'hasImage', label:`${icon('hasImage')} Có hình ảnh` };
+
+  // ────────────────────────────────────────────────
+  // NHÓM 7: TÌM VÀ THAY THẾ
+  // ────────────────────────────────────────────────
+  // "thay X bằng/thành Y", "replace X by Y", "X → Y"
+  const frM = name.match(/(?:thay|replace|tìm thay|find.replace|đổi)\s+["""']?(.+?)["""']?\s+(?:bằng|thành|by|with|→|->|bởi)\s+["""']?(.+?)["""']?\s*$/i);
+  if (frM)
+    return { type:'findReplace', source:frM[1].trim(), target:frM[2].trim(), label:`${icon('findReplace')} Thay: "${frM[1].trim()}" → "${frM[2].trim()}"` };
+
+  // ────────────────────────────────────────────────
+  // NHÓM 8: ĐẾM TỪ
+  // ────────────────────────────────────────────────
+  const wcM = lo.match(/(?:số từ|word count|số lượng từ|từ tối thiểu|ít nhất)[\s:]*(\d+)/);
+  if (wcM)
+    return { type:'wordCount', minWords:parseInt(wcM[1]), label:`${icon('wordCount')} Số từ ≥ ${wcM[1]}` };
+
+  // ────────────────────────────────────────────────
+  // NHÓM 9: TIÊU ĐỀ / TỰA ĐỀ (đoạn đầu tiên)
+  // Nhận diện khi có từ khoá: tiêu đề, tựa đề, heading, title
+  // ────────────────────────────────────────────────
+  if (lo.match(/\b(?:tiêu đề|tựa đề|heading|title bài|đầu bài)\b/)) {
+    const checks = [];
+    const lbParts = [];
+
+    if (lo.match(/\b(?:in đậm|bold|đậm)\b/))         { checks.push('bold');   lbParts.push('in đậm'); }
+    if (lo.match(/\b(?:in nghiêng|italic|nghiêng)\b/)){ checks.push('italic'); lbParts.push('in nghiêng'); }
+    if (lo.match(/\b(?:gạch chân|underline)\b/))      { checks.push('underline'); lbParts.push('gạch chân'); }
+    if (lo.match(/\b(?:căn giữa|center|canh giữa)\b/)){ checks.push('center'); lbParts.push('căn giữa'); }
+    if (lo.match(/\b(?:căn phải|right|canh phải)\b/)) { checks.push('right');  lbParts.push('căn phải'); }
+    if (lo.match(/\b(?:căn đều|justify|hai bên)\b/))  { checks.push('both');   lbParts.push('căn đều'); }
+    if (lo.match(/\b(?:căn trái|left|canh trái)\b/))  { checks.push('left');   lbParts.push('căn trái'); }
+
+    // Font tiêu đề
+    const tfM = lo.match(/(?:font|phông)[\s:]+(.+)/);
+    if (tfM) return { type:'titleFont', fontName:resolveFont(tfM[1].trim()), label:`${icon('titleFont')} Tiêu đề – font: ${resolveFont(tfM[1].trim())}` };
+
+    // Cỡ chữ tiêu đề
+    const tszM = lo.match(/(?:cỡ|size)[\s:]*(\d+)\s*(?:pt|point)/);
+    if (tszM) return { type:'titleFontSize', halfPoints:parseInt(tszM[1])*2, label:`${icon('titleFontSize')} Tiêu đề – cỡ ${tszM[1]}pt` };
+
+    // Màu tiêu đề
+    const tcM = lo.match(/(?:màu chữ|màu|color)[\s:]+(.+)/);
+    if (tcM && checks.length === 0) {
+      const hex = resolveColor(tcM[1]);
+      if (hex) return { type:'titleColor', colorHex:hex, label:`${icon('titleColor')} Tiêu đề – màu ${tcM[1].trim()}` };
+    }
+
+    if (checks.length === 0) return { type:'unknown', label:`${icon('unknown')} Tiêu đề (chưa rõ thuộc tính)` };
+    if (checks.length === 1) {
+      const sm = { bold:'titleBold', italic:'titleItalic', underline:'titleUnderline', center:'titleAlign', right:'titleAlign', left:'titleAlign', both:'titleAlign' };
+      const t = sm[checks[0]];
+      if (t === 'titleAlign') return { type:'titleAlign', alignment:checks[0], label:`${icon('titleAlign')} Tiêu đề – ${lbParts[0]}` };
+      return { type:t, label:`${icon(t)} Tiêu đề – ${lbParts[0]}` };
+    }
+    return { type:'titleCombo', checks, label:`${icon('titleCombo')} Tiêu đề: ${lbParts.join(' + ')}` };
+  }
+
+  return { type:'unknown', label:`${icon('unknown')} Không nhận diện được` };
+}
+
+// ═══════════════════════════════════════════════════════
+// PARSE DÒNG TIÊU CHÍ
+// ═══════════════════════════════════════════════════════
+function parseLines(text) {
+  return text.split('\n').filter(l => l.trim()).reduce((acc, line) => {
+    // Tách tên và điểm bằng dấu - cuối cùng
+    const m = line.match(/^(.+?)\s*-\s*(\d+(?:[.,]\d+)?)\s*$/);
+    if (m) {
+      const name = m[1].trim();
+      const mp = parseFloat(m[2].replace(',','.'));
+      if (name && !isNaN(mp) && mp > 0) acc.push({ name, maxPoints: mp });
+    }
+    return acc;
+  }, []);
+}
+
+// ═══════════════════════════════════════════════════════
+// LOCK / UNLOCK
+// ═══════════════════════════════════════════════════════
+let lockedRules = [];
+
+function lockCriteria() {
+  const val = document.getElementById('criteriaText').value.trim();
+  if (!val) { alert('Vui lòng nhập tiêu chí!'); return; }
+  const list = parseLines(val);
+  if (!list.length) { alert('Chưa nhận được tiêu chí hợp lệ.\nĐịnh dạng mỗi dòng: tên tiêu chí - điểm\nVí dụ: font Times New Roman - 2'); return; }
+
+  lockedRules = list.map(item => ({ ...item, rule: detectRule(item.name) }));
+
+  const chips = lockedRules.map(r => {
+    const bad = r.rule.type === 'unknown';
+    return `<span class="chip ${bad?'bad':''}" title="${r.name}">
+      <span class="chip-icon">${r.rule.label.split(' ')[0]}</span>
+      ${r.rule.label.substring(r.rule.label.indexOf(' ')+1)}
+    </span>`;
+  }).join('');
+  document.getElementById('rules-chips').innerHTML = chips;
+  document.getElementById('rules-ok').style.display = 'block';
+
+  document.getElementById('criteriaText').disabled = true;
+  document.getElementById('btnLock').style.display = 'none';
+  document.getElementById('btnUnlock').style.display = 'inline-block';
+  document.getElementById('lockStatus').textContent = `🔒 Đã khoá — ${lockedRules.length} tiêu chí`;
+  document.getElementById('lockStatus').className = 'status-lbl locked';
+  document.getElementById('upload-section').classList.add('on');
+  document.getElementById('result-section').style.display = 'none';
+  document.getElementById('error-box').style.display = 'none';
+}
+
+function unlockCriteria() {
+  lockedRules = [];
+  const ta = document.getElementById('criteriaText');
+  ta.disabled = false; ta.focus();
+  document.getElementById('btnLock').style.display = 'inline-block';
+  document.getElementById('btnUnlock').style.display = 'none';
+  document.getElementById('lockStatus').textContent = '✏️ Đang soạn tiêu chí...';
+  document.getElementById('lockStatus').className = 'status-lbl';
+  document.getElementById('upload-section').classList.remove('on');
+  document.getElementById('rules-ok').style.display = 'none';
+  document.getElementById('result-section').style.display = 'none';
+  document.getElementById('fileUpload').value = '';
+}
+
+// ═══════════════════════════════════════════════════════
+// XML HELPERS
+// ═══════════════════════════════════════════════════════
+const _ser = new XMLSerializer();
+const xStr = n => _ser.serializeToString(n);
+const xLow = n => xStr(n).toLowerCase();
+
+function getPPx(rn) {
+  const p = rn.parentNode;
+  if (p?.nodeName === 'w:p') { const pp = p.getElementsByTagName('w:pPr')[0]; return pp ? xLow(pp) : ''; }
+  return '';
+}
+function getPPxRaw(rn) {
+  const p = rn.parentNode;
+  if (p?.nodeName === 'w:p') { const pp = p.getElementsByTagName('w:pPr')[0]; return pp ? xStr(pp) : ''; }
+  return '';
+}
+
+function hexDist(a, b) {
+  const h = s => [parseInt(s.slice(0,2),16), parseInt(s.slice(2,4),16), parseInt(s.slice(4,6),16)];
+  const [ar,ag,ab] = h(a), [br,bg,bb] = h(b);
+  return Math.sqrt((ar-br)**2+(ag-bg)**2+(ab-bb)**2);
+}
+function colorClose(a, e, tol=60) {
+  if (!a||a.length<6||!e||e.length<6) return false;
+  a = a.toUpperCase().replace('#',''); e = e.toUpperCase().replace('#','');
+  return a===e || hexDist(a,e)<tol;
+}
+
+// ═══════════════════════════════════════════════════════
+// ENGINE KIỂM TRA
+// ═══════════════════════════════════════════════════════
+
+function chkRun(rn, rule, def) {
+  const rx = xLow(rn), raw = xStr(rn), px = getPPx(rn);
+  switch(rule.type) {
+    case 'font': {
+      const t = rule.fontName.toLowerCase();
+      return rx.includes(`w:ascii="${t}"`) || rx.includes(`w:hansi="${t}"`) || rx.includes(`w:cs="${t}"`)
+          || px.includes(`w:ascii="${t}"`) || px.includes(`w:hansi="${t}"`) || def.font === t;
+    }
+    case 'fontSize': {
+      const t = String(rule.halfPoints);
+      return (rx.includes('<w:sz ') && (rx.includes(`w:val="${t}"`) || rx.includes(`w:val="${t}.`)))
+          || (px.includes('<w:sz ') && (px.includes(`w:val="${t}"`) || px.includes(`w:val="${t}.`)))
+          || def.size === t;
+    }
+    case 'bold':          return rx.includes('<w:b/>') || rx.includes('<w:b w:val="1"/>') || rx.includes('<w:b w:val="true"/>');
+    case 'italic':        return rx.includes('<w:i/>') || rx.includes('<w:i w:val="1"/>') || rx.includes('<w:i w:val="true"/>');
+    case 'underline':     return rx.includes('<w:u ') && !rx.includes('w:val="none"');
+    case 'strikethrough': return rx.includes('<w:strike/>') || rx.includes('<w:strike w:val="1"/>') || rx.includes('<w:dstrike');
+    case 'superscript':   return rx.includes('w:val="superscript"');
+    case 'subscript':     return rx.includes('w:val="subscript"');
+    case 'fontColor': {
+      const m = raw.match(/<w:color\s+w:val="([0-9A-Fa-f]{6})"/i);
+      return m ? colorClose(m[1], rule.colorHex) : false;
+    }
+    case 'highlight': {
+      const m = raw.match(/<w:highlight\s+w:val="(\w+)"/i);
+      return m ? m[1].toLowerCase() === (rule.hlWord||'').toLowerCase() : false;
+    }
+    // Paragraph via run's parent pPr
+    case 'align': return px.includes(`<w:jc w:val="${rule.alignment}"/>`);
+    case 'lineSpacing': { const m=px.match(/w:line="(\d+)"/); return m ? Math.abs(parseInt(m[1])-rule.lineVal)<=24 : false; }
+    case 'spacingAfter': return px.includes(`w:after="${rule.twips}"`);
+    case 'spacingBefore': return px.includes(`w:before="${rule.twips}"`);
+    case 'indentLeft': return px.includes(`w:left="${rule.twips}"`) || px.includes(`w:ind w:left="${rule.twips}"`);
+    case 'indentRight': return px.includes(`w:right="${rule.twips}"`);
+    case 'indentFirstLine': return px.includes(`w:firstline="${rule.twips}"`) || px.includes(`w:firstLine="${rule.twips}"`);
+    default: return false;
+  }
+}
+
+function chkTitle(fp, rule) {
+  if (!fp) return false;
+  const pp = fp.getElementsByTagName('w:pPr')[0];
+  const px = pp ? xLow(pp) : '';
+  const runs = Array.from(fp.getElementsByTagName('w:r'));
+  const rx = runs.map(r=>xLow(r)).join('');
+  const raw = runs.map(r=>xStr(r)).join('');
+  const isBold   = rx.includes('<w:b/>') || rx.includes('<w:b w:val="1"/>') || rx.includes('<w:b w:val="true"/>');
+  const isItalic = rx.includes('<w:i/>') || rx.includes('<w:i w:val="1"/>') || rx.includes('<w:i w:val="true"/>');
+  const isUnder  = rx.includes('<w:u ') && !rx.includes('w:val="none"');
+  switch(rule.type) {
+    case 'titleBold':      return isBold;
+    case 'titleItalic':    return isItalic;
+    case 'titleUnderline': return isUnder;
+    case 'titleAlign':     return px.includes(`<w:jc w:val="${rule.alignment}"/>`);
+    case 'titleFont': { const t=rule.fontName.toLowerCase(); return rx.includes(`w:ascii="${t}"`) || rx.includes(`w:hansi="${t}"`) || px.includes(`w:ascii="${t}"`); }
+    case 'titleFontSize': { const t=String(rule.halfPoints); return rx.includes(`<w:sz w:val="${t}"`) || px.includes(`<w:sz w:val="${t}"`); }
+    case 'titleColor': { const m=raw.match(/<w:color\s+w:val="([0-9A-Fa-f]{6})"/i); return m ? colorClose(m[1],rule.colorHex) : false; }
+    case 'titleCombo': return (rule.checks||[]).every(c => {
+      if(c==='bold') return isBold; if(c==='italic') return isItalic; if(c==='underline') return isUnder;
+      if(c==='center') return px.includes('<w:jc w:val="center"/>');
+      if(c==='right')  return px.includes('<w:jc w:val="right"/>');
+      if(c==='both')   return px.includes('<w:jc w:val="both"/>');
+      if(c==='left')   return !px.includes('<w:jc') || px.includes('<w:jc w:val="left"/>');
+      return false;
+    });
+    default: return false;
+  }
+}
+
+function chkDoc(xmlDoc, fullDoc, fullText, rule) {
+  switch(rule.type) {
+    case 'hasTable': { const c=xmlDoc.getElementsByTagName('w:tbl').length; return {pct:c>0?100:0, fb:c>0?`Đã chèn ${c} bảng. 🌟`:'Chưa có bảng biểu.'}; }
+    case 'hasImage': { const c=xmlDoc.getElementsByTagName('w:drawing').length+xmlDoc.getElementsByTagName('w:pict').length; return {pct:c>0?100:0, fb:c>0?`Đã chèn ${c} hình ảnh. 🌟`:'Chưa có hình ảnh.'}; }
+    case 'tableBorder': {
+      // Kiểm tra bảng có thẻ w:tblBorders hoặc w:tcBorders
+      const tbls = xmlDoc.getElementsByTagName('w:tbl');
+      if (!tbls.length) return {pct:0, fb:'Chưa có bảng biểu.'};
+      let hasBorder = false;
+      for (const tbl of tbls) {
+        if (xStr(tbl).toLowerCase().includes('w:tblborders') || xStr(tbl).toLowerCase().includes('w:tcborders')) { hasBorder=true; break; }
+      }
+      return {pct:hasBorder?100:0, fb:hasBorder?'Bảng có viền đường kẻ. 🌟':'Bảng chưa có viền.'};
+    }
+    case 'tableBgColor': {
+      const tbls = xmlDoc.getElementsByTagName('w:tbl');
+      if (!tbls.length) return {pct:0, fb:'Chưa có bảng biểu.'};
+      const xmlStr = Array.from(tbls).map(t=>xStr(t)).join('').toLowerCase();
+      const hasShd = xmlStr.includes('w:shd') && (xmlStr.includes('w:fill=') || xmlStr.includes('w:color='));
+      if (!hasShd) return {pct:0, fb:'Ô bảng chưa có màu nền.'};
+      if (rule.colorHex) {
+        const found = Array.from(tbls).some(t=>xStr(t).toLowerCase().includes(rule.colorHex.toLowerCase()));
+        return {pct:found?100:50, fb:found?`Màu nền ô đúng. 🌟`:'Có màu nền nhưng màu chưa khớp.'};
+      }
+      return {pct:100, fb:'Ô bảng có màu nền. 🌟'};
+    }
+    case 'tableMerge': {
+      const tbls = xmlDoc.getElementsByTagName('w:tbl');
+      if (!tbls.length) return {pct:0, fb:'Chưa có bảng biểu.'};
+      const xmlStr = Array.from(tbls).map(t=>xStr(t)).join('').toLowerCase();
+      const hasMerge = xmlStr.includes('w:vmerge') || xmlStr.includes('w:gridspan');
+      return {pct:hasMerge?100:0, fb:hasMerge?'Có ô được gộp (merge). 🌟':'Chưa có gộp ô.'};
+    }
+    case 'tableRowCol': {
+      const tbls = xmlDoc.getElementsByTagName('w:tbl');
+      if (!tbls.length) return {pct:0, fb:'Chưa có bảng biểu.'};
+      const tbl = tbls[0];
+      const rows = tbl.getElementsByTagName('w:tr').length;
+      const cols = tbl.getElementsByTagName('w:tr')[0]?.getElementsByTagName('w:tc').length || 0;
+      let ok = true;
+      if (rule.rows && rows !== rule.rows) ok=false;
+      if (rule.cols && cols !== rule.cols) ok=false;
+      return {pct:ok?100:0, fb:`Bảng có ${rows} hàng, ${cols} cột.${ok?' 🌟':' (Chưa đúng yêu cầu)'}`};
+    }
+    case 'imageWrap': {
+      const c = xmlDoc.getElementsByTagName('w:drawing').length+xmlDoc.getElementsByTagName('w:pict').length;
+      if (!c) return {pct:0, fb:'Chưa có hình ảnh.'};
+      const xmlStr2 = xStr(xmlDoc).toLowerCase();
+      const hasWrap = xmlStr2.includes('wp:wrapthrough') || xmlStr2.includes('wp:wrapsquare') || xmlStr2.includes('wp:wraptight') || xmlStr2.includes('wp:anchor');
+      return {pct:hasWrap?100:50, fb:hasWrap?'Ảnh có thiết lập wrap. 🌟':`Có ${c} ảnh nhưng chưa rõ wrap.`};
+    }
+    case 'header': { const h=fullDoc.getElementsByTagName('w:hdr').length; return {pct:h>0?100:0, fb:h>0?'Đã có đầu trang. 🌟':'Chưa có đầu trang.'}; }
+    case 'footer': { const f=fullDoc.getElementsByTagName('w:ftr').length; return {pct:f>0?100:0, fb:f>0?'Đã có chân trang. 🌟':'Chưa có chân trang.'}; }
+    case 'pageNumber': {
+      const xml=xStr(fullDoc).toLowerCase();
+      const has=xml.includes('w:fldchar')&&(xml.includes('"page"')||xml.includes('page')||xml.includes('w:pgnum'));
+      return {pct:has?100:0, fb:has?'Đã đánh số trang. 🌟':'Chưa có số trang.'};
+    }
+    case 'paperSize': {
+      const s=xmlDoc.getElementsByTagName('w:sectPr')[0];
+      const pg=s?.getElementsByTagName('w:pgSz')[0];
+      if(!pg) return {pct:0, fb:'Không đọc được khổ giấy.'};
+      const w=parseInt(pg.getAttribute('w:w')||'0'), h=parseInt(pg.getAttribute('w:h')||'0');
+      const SZ={a4:[11906,16838],a3:[16838,23811],a5:[8391,11906],letter:[12240,15840],legal:[12240,20160],b5:[9922,14031]};
+      const [tw,th]=SZ[rule.size||'a4']||SZ.a4;
+      const ok=Math.abs(Math.min(w,h)-Math.min(tw,th))<200&&Math.abs(Math.max(w,h)-Math.max(tw,th))<200;
+      return {pct:ok?100:0, fb:ok?`Khổ ${(rule.size||'a4').toUpperCase()} đúng. 🌟`:`Chưa đúng (cần ${(rule.size||'a4').toUpperCase()}).`};
+    }
+    case 'orientation': {
+      const s=xmlDoc.getElementsByTagName('w:sectPr')[0];
+      const pg=s?.getElementsByTagName('w:pgSz')[0];
+      if(!pg) return {pct:0, fb:'Không đọc được hướng giấy.'};
+      const o=pg.getAttribute('w:orient')||'',w=parseInt(pg.getAttribute('w:w')||'0'),h=parseInt(pg.getAttribute('w:h')||'0');
+      const isLand=o==='landscape'||w>h, wantLand=rule.dir==='landscape';
+      return {pct:(isLand===wantLand)?100:0, fb:(isLand===wantLand)?`Hướng ${wantLand?'ngang':'đứng'} đúng. 🌟`:`Chưa đúng hướng (cần ${wantLand?'ngang':'đứng'}).`};
+    }
+    case 'marginLeft': case 'marginRight': case 'marginTop': case 'marginBottom': {
+      const s=xmlDoc.getElementsByTagName('w:sectPr')[0];
+      const pm=s?.getElementsByTagName('w:pgMar')[0];
+      if(!pm) return {pct:0,fb:'Không đọc được lề.'};
+      const A={marginLeft:'w:left',marginRight:'w:right',marginTop:'w:top',marginBottom:'w:bottom'};
+      const actual=parseInt(pm.getAttribute(A[rule.type])||'0');
+      const exp=Math.round((rule.cm||0)*567);
+      const diff=Math.abs(actual-exp);
+      const pct=diff<100?100:diff<300?50:0;
+      const side=rule.type.replace('margin','').toLowerCase();
+      return {pct,fb:pct===100?`Lề ${side} đúng (${(actual/567).toFixed(1)}cm). 🌟`:`Lề thực: ${(actual/567).toFixed(1)}cm, cần ${rule.cm}cm.`};
+    }
+    case 'findReplace': {
+      const src=(rule.source||'').replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+      const tgt=(rule.target||'').replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+      const sc=(fullText.match(new RegExp(src,'gi'))||[]).length;
+      const tc=(fullText.match(new RegExp(tgt,'gi'))||[]).length;
+      if(tc>0&&sc===0) return {pct:100,fb:`Đã thay tất cả ${tc} từ. 🌟`};
+      if(tc>0){const raw=(tc/(sc+tc))*100;const p=Math.min(100,Math.ceil(raw/10)*10);return {pct:p,fb:`Thay được ${tc}, sót ${sc} từ "${rule.source}". (${p}%)`};}
+      return {pct:0,fb:`Chưa thay "${rule.source}" → "${rule.target}".`};
+    }
+    case 'wordCount': {
+      const words=fullText.trim().split(/\s+/).filter(Boolean).length;
+      const min=rule.minWords||0;
+      return {pct:words>=min?100:Math.round((words/min)*100),fb:`Số từ: ${words}${min?` (cần ≥${min})`:''}${words>=min?' 🌟':''}`};
+    }
+    default: return null;
+  }
+}
+
+// ═══════════════════════════════════════════════════════
+// SCORING
+// ═══════════════════════════════════════════════════════
+function roundPct(match, total) {
+  if (!total) return 0;
+  const raw=(match/total)*100;
+  if (raw>=90) return 100; if (raw<=0) return 0;
+  let p=Math.min(100,Math.ceil((raw+0.1)/10)*10);
+  if (p-raw>15) p=Math.ceil(raw/10)*10;
+  return p;
+}
+function makeFb(match, total, pct) {
+  if (pct===100) return `Đạt ${match}/${total} phần tử. 🌟`;
+  if (pct>0) return `Đạt ${match}/${total} (${Math.round((match/total)*100)}%). Ghi nhận ${pct}%.`;
+  return 'Chưa thực hiện thao tác này.';
+}
+
+// ═══════════════════════════════════════════════════════
+// GRADING
+// ═══════════════════════════════════════════════════════
+const TITLE_T=new Set(['titleBold','titleItalic','titleUnderline','titleAlign','titleFont','titleFontSize','titleColor','titleCombo']);
+const DOC_T=new Set(['hasTable','tableBorder','tableBgColor','tableMerge','tableRowCol','hasImage','imageWrap','header','footer','pageNumber','paperSize','orientation','marginLeft','marginRight','marginTop','marginBottom','findReplace','wordCount']);
+const PARA_T=new Set(['align','lineSpacing','spacingAfter','spacingBefore','indentLeft','indentRight','indentFirstLine']);
+const RUN_T=new Set(['font','fontSize','bold','italic','underline','strikethrough','superscript','subscript','fontColor','highlight']);
+
+async function gradeDocument() {
+  hideError();
+  const fi=document.getElementById('fileUpload').files[0];
+  const btn=document.getElementById('btnSubmit');
+  if(typeof JSZip==='undefined'){showError('Lỗi tải JSZip.');return;}
+  if(!fi){showError('Vui lòng chọn file .docx.');return;}
+  if(!lockedRules.length){showError('Chưa có tiêu chí.');return;}
+  btn.disabled=true; btn.textContent='⏳ Đang phân tích...';
+
+  const reader=new FileReader();
+  reader.onload=async function(e){
+    try{
+      const zip=await new JSZip().loadAsync(e.target.result);
+      let def={font:'',size:''};
+      const sf=zip.file('word/styles.xml');
+      if(sf){
+        const sx=(await sf.async('string')).toLowerCase();
+        const fm=sx.match(/<w:docdefaults>[\s\S]*?<w:rfonts[^>]*(?:w:ascii|w:hansi)="([^"]+)"/);if(fm)def.font=fm[1];
+        const sm=sx.match(/<w:docdefaults>[\s\S]*?<w:sz\s+w:val="(\d+)"/);if(sm)def.size=sm[1];
+      }
+      const df=zip.file('word/document.xml');
+      if(!df) throw new Error('File Word bị hỏng.');
+      const ds=await df.async('string');
+      const xmlDoc=new DOMParser().parseFromString(ds,'text/xml');
+      const hfFiles=Object.keys(zip.files).filter(f=>f.match(/word\/(header|footer)\d*\.xml/));
+      let fs=ds; for(const hf of hfFiles) fs+=await zip.file(hf).async('string');
+      const fullDoc=new DOMParser().parseFromString('<r>'+fs+'</r>','text/xml');
+      const fullText=xmlDoc.documentElement.textContent||'';
+      const allP=Array.from(xmlDoc.getElementsByTagName('w:p')).filter(p=>p.getElementsByTagName('w:t').length>0);
+      const allR=Array.from(xmlDoc.getElementsByTagName('w:r')).filter(r=>r.getElementsByTagName('w:t').length>0);
+      const firstPara=allP[0]||null;
+
+      let totalScore=0,totalMax=0;
+      document.getElementById('resultBody').innerHTML='';
+
+      lockedRules.forEach(cr=>{
+        totalMax+=cr.maxPoints;
+        const rule=cr.rule;
+        let pct=0,fb='';
+        if(rule.type==='unknown'){pct=0;fb='⚠ Không nhận diện được. Hãy thử diễn đạt lại.';}
+        else if(DOC_T.has(rule.type)){const res=chkDoc(xmlDoc,fullDoc,fullText,rule);if(res){pct=res.pct;fb=res.fb;}else{pct=0;fb='⚠ Không thể kiểm tra.';}}
+        else if(TITLE_T.has(rule.type)){const ok=chkTitle(firstPara,rule);pct=ok?100:0;fb=ok?'Tiêu đề đạt định dạng. 🌟':'Tiêu đề chưa đạt định dạng.';}
+        else if(PARA_T.has(rule.type)){
+          let match=0,total=allP.length||1;
+          for(const p of allP){const r0=p.getElementsByTagName('w:r')[0]||p;if(chkRun(r0,rule,def))match++;}
+          pct=roundPct(match,total);fb=makeFb(match,total,pct);
+        }
+        else if(RUN_T.has(rule.type)){
+          let match=0,total=allR.length||1;
+          for(const r of allR){if(chkRun(r,rule,def))match++;}
+          pct=roundPct(match,total);fb=makeFb(match,total,pct);
+        }
+        else{pct=0;fb=`⚠ Loại tiêu chí chưa hỗ trợ: ${rule.type}`;}
+
+        const pts=isNaN(pct)?0:(pct/100)*cr.maxPoints;
+        totalScore+=pts;
+        const row=document.createElement('tr');
+        row.innerHTML=`<td><strong>${cr.name}</strong><br><small style="color:#aaa;font-size:11px">${rule.label}</small></td><td class="tc">${cr.maxPoints}</td><td class="tc" style="color:#1a73e8;font-weight:bold">${pct.toFixed(0)}%</td><td class="tc"><span class="${pts>0?'bp':'bf'}">${pts.toFixed(1)}</span></td><td style="color:#555;font-size:13px">${fb}</td>`;
+        document.getElementById('resultBody').appendChild(row);
+      });
+
+      document.getElementById('totalFinalScore').textContent=totalScore.toFixed(2);
+      document.getElementById('maxScoreTarget').textContent=totalMax.toFixed(1);
+      document.getElementById('result-section').style.display='block';
+      document.getElementById('result-section').scrollIntoView({behavior:'smooth'});
+    }catch(err){console.error(err);showError(err.message);}
+    finally{btn.disabled=false;btn.textContent='🔍 Quét File & Chấm Điểm';}
+  };
+  reader.onerror=()=>{showError('Trình duyệt chặn đọc file.');btn.disabled=false;};
+  reader.readAsArrayBuffer(fi);
+}
+
+function showError(msg){const b=document.getElementById('error-box');b.style.display='block';b.innerHTML='<strong>⚠️ Lỗi:</strong> '+msg;}
+function hideError(){document.getElementById('error-box').style.display='none';}
+</script>
+</body>
+</html>

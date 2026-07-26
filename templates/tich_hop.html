@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Tích hợp Năng lực số & AI vào giáo án Tin học</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+         background: #f4f6f8; margin: 0; padding: 0; color: #1f2937; }
+  .wrap { max-width: 640px; margin: 48px auto; background: #fff; border-radius: 12px;
+          padding: 32px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+  h1 { font-size: 22px; margin-bottom: 4px; }
+  p.sub { color: #6b7280; margin-top: 0; margin-bottom: 28px; font-size: 14px; }
+  label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 14px; }
+  select, input[type=file] { width: 100%; padding: 10px; border: 1px solid #d1d5db;
+         border-radius: 8px; font-size: 14px; margin-bottom: 20px; box-sizing: border-box; }
+  button { background: #2563eb; color: #fff; border: none; padding: 12px 20px;
+           border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; width: 100%; }
+  button:hover { background: #1d4ed8; }
+  .flash { background: #fef2f2; color: #b91c1c; padding: 12px 16px; border-radius: 8px;
+           margin-bottom: 20px; font-size: 14px; }
+  .note { background: #eff6ff; border-radius: 8px; padding: 14px 16px; font-size: 13px;
+          color: #374151; margin-top: 24px; line-height: 1.6; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a href="{{ url_for('home') }}" style="display:inline-block; margin-bottom:16px; color:#2563eb; text-decoration:none; font-size:14px;">← Trang chủ</a>
+  <h1>Tích hợp Năng lực số &amp; AI vào giáo án Tin học</h1>
+  <p class="sub">Upload giáo án (.docx) — hệ thống tự chèn mục tiêu, mã năng lực và nội dung tích hợp vào hoạt động phù hợp.</p>
+
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}
+      {% for m in messages %}<div class="flash">{{ m }}</div>{% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  <form action="{{ url_for('process') }}" method="post" enctype="multipart/form-data">
+    <label for="khoi">Khối lớp</label>
+    <select name="khoi" id="khoi" required>
+      {% for k in khoi_list %}
+      <option value="{{ k }}">Khối {{ k }}</option>
+      {% endfor %}
+    </select>
+
+    <label for="giao_an">File giáo án (.docx, gộp tất cả các bài)</label>
+    <input type="file" name="giao_an" id="giao_an" accept=".docx" required>
+
+    <label style="display:flex; align-items:center; gap:8px; font-weight:400; margin-bottom:12px;">
+      <input type="checkbox" name="include_hskt" id="include_hskt" style="width:auto; margin:0;"
+             onchange="document.getElementById('hskt_type_wrap').style.display = this.checked ? 'block' : 'none';">
+      Đồng thời tích hợp nội dung cho học sinh khuyết tật hòa nhập (HSKT)
+    </label>
+
+    <div id="hskt_type_wrap" style="display:none; margin-bottom:20px; padding-left: 4px;">
+      <label for="disability_type" style="font-weight:600;">Loại khuyết tật cần tích hợp</label>
+      <select name="disability_type" id="disability_type">
+        <option value="both">Cả trí tuệ và vận động</option>
+        <option value="tri_tue">Chỉ khuyết tật trí tuệ</option>
+        <option value="van_dong">Chỉ khuyết tật vận động</option>
+      </select>
+    </div>
+
+    <button type="submit">Tích hợp ngay</button>
+  </form>
+
+  <div class="note">
+    <strong>Lưu ý:</strong> hệ thống dò các mốc chuẩn trong giáo án ("BÀI n",
+    "Hoạt động n:", "Phẩm chất", "Bước 2" / "Thực hiện nhiệm vụ", "Mục tiêu",
+    "Nội dung"). Việc chọn hoạt động phù hợp dựa trên so khớp từ khóa tự động —
+    vui lòng rà soát lại kết quả trước khi sử dụng chính thức.
+  </div>
+</div>
+</body>
+</html>

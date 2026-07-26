@@ -21,7 +21,7 @@
 <div class="wrap">
   <h1>✅ Xử lý xong</h1>
   <a class="btn" href="{{ url_for('download', fname=download_id) }}">Tải file đã tích hợp</a>
-  <a class="back" href="{{ url_for('index') }}">← Xử lý file khác</a>
+  <a class="back" href="{{ url_for('tich_hop') }}">← Xử lý file khác</a>
   <h3>Nhật ký xử lý</h3>
   <pre>{% for line in log %}{{ line }}
 {% endfor %}</pre>

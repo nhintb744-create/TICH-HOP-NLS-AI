@@ -18,8 +18,18 @@ AVAILABLE_KHOI = ["6", "7", "8", "9"]
 
 
 @app.route("/", methods=["GET"])
-def index():
-    return render_template("index.html", khoi_list=AVAILABLE_KHOI)
+def home():
+    return render_template("home.html")
+
+
+@app.route("/tich-hop", methods=["GET"])
+def tich_hop():
+    return render_template("tich_hop.html", khoi_list=AVAILABLE_KHOI)
+
+
+@app.route("/cham-diem", methods=["GET"])
+def cham_diem():
+    return render_template("cham_diem.html")
 
 
 @app.route("/process", methods=["POST"])
@@ -33,10 +43,10 @@ def process():
 
     if khoi not in AVAILABLE_KHOI:
         flash("Khối không hợp lệ.")
-        return redirect(url_for("index"))
+        return redirect(url_for("tich_hop"))
     if not file or not file.filename.lower().endswith(".docx"):
         flash("Vui lòng chọn file .docx hợp lệ.")
-        return redirect(url_for("index"))
+        return redirect(url_for("tich_hop"))
 
     job_id = uuid.uuid4().hex[:12]
     input_path = os.path.join(UPLOAD_DIR, f"{job_id}_input.docx")
@@ -50,7 +60,7 @@ def process():
                               disability_type=disability_type)
     except Exception as e:
         flash(f"Có lỗi khi xử lý file: {e}")
-        return redirect(url_for("index"))
+        return redirect(url_for("tich_hop"))
     finally:
         if os.path.exists(input_path):
             os.remove(input_path)
@@ -65,7 +75,7 @@ def download(fname):
     path = os.path.join(OUTPUT_DIR, fname)
     if not os.path.exists(path):
         flash("File không còn tồn tại — vui lòng xử lý lại.")
-        return redirect(url_for("index"))
+        return redirect(url_for("tich_hop"))
     # tách lại tên hiển thị đẹp (bỏ job_id ở đầu)
     display_name = fname.split("_", 1)[1] if "_" in fname else fname
     return send_file(path, as_attachment=True, download_name=display_name)
