@@ -1,0 +1,87 @@
+{
+  "1": {
+    "muc_tieu_tri_tue": "Nhận biết được các dạng dữ liệu chữ viết, hình ảnh đơn giản dưới sự hướng dẫn trực quan của giáo viên.",
+    "muc_tieu_van_dong": "Chỉ ra được vật mang tin quen thuộc trong lớp học (như sách giáo khoa, bảng viết) bằng lời nói hoặc cử chỉ, không yêu cầu thao tác viết/di chuyển nhiều.",
+    "hoat_dong_note": "Nhận biết và phân biệt được đâu là hình ảnh, đâu là chữ viết trên màn hình hoặc trong sách giáo khoa."
+  },
+  "2": {
+    "muc_tieu_tri_tue": "Nhận biết được máy tính nhận thông tin vào, xử lí và đưa thông tin ra thông qua tranh ảnh minh hoạ trực quan (không yêu cầu ghi nhớ thuật ngữ).",
+    "muc_tieu_van_dong": "Chỉ ra được (bằng lời nói hoặc cử chỉ) thứ tự 3 bước xử lí thông tin qua sơ đồ tranh, không yêu cầu thao tác trực tiếp trên máy nếu gặp khó khăn vận động.",
+    "hoat_dong_note": "Quan sát sơ đồ tranh 3 bước xử lí thông tin (nhập vào – xử lí – đưa ra) và chỉ đúng thứ tự."
+  },
+  "3": {
+    "muc_tieu_tri_tue": "Nhận biết được máy tính lưu trữ mọi thứ dưới dạng các con số 0 và 1 thông qua ví dụ trực quan đơn giản (không yêu cầu tính toán quy đổi đơn vị).",
+    "muc_tieu_van_dong": "Chỉ ra được (bằng lời nói) tên gọi to nhỏ của một vài đơn vị đo quen thuộc (KB, MB, GB) qua hình ảnh minh hoạ, không yêu cầu thao tác gõ số liệu.",
+    "hoat_dong_note": "Quan sát hình ảnh minh hoạ và chỉ ra đơn vị đo dung lượng nào lớn hơn (ví dụ so sánh biểu tượng KB và GB)."
+  },
+  "4": {
+    "muc_tieu_tri_tue": "Nhận biết được hình ảnh một số thiết bị mạng quen thuộc (máy tính, dây cáp, Wifi) qua tranh minh hoạ.",
+    "muc_tieu_van_dong": "Chỉ ra được (bằng lời nói hoặc cử chỉ) thiết bị nào dùng dây, thiết bị nào không dây trong tranh minh hoạ, không yêu cầu thao tác kết nối thực tế.",
+    "hoat_dong_note": "Quan sát tranh và chỉ ra đâu là máy tính, đâu là dây mạng, đâu là thiết bị phát Wifi."
+  },
+  "5": {
+    "muc_tieu_tri_tue": "Nhận biết được Internet giúp con người tìm thông tin, xem video, nói chuyện với người ở xa qua ví dụ hình ảnh gần gũi.",
+    "muc_tieu_van_dong": "Nêu được (bằng lời) một lợi ích của Internet mà bản thân từng trải nghiệm (xem phim, nghe nhạc...), không yêu cầu thao tác thực hành nhiều bước.",
+    "hoat_dong_note": "Xem tranh/video ngắn minh hoạ một lợi ích của Internet và kể lại bằng lời của mình."
+  },
+  "6": {
+    "muc_tieu_tri_tue": "Nhận biết được một trang web thông qua hình ảnh giao diện quen thuộc (có địa chỉ, có nội dung, có hình ảnh) dưới sự hướng dẫn của giáo viên.",
+    "muc_tieu_van_dong": "Chỉ được (bằng lời nói hoặc cử chỉ) vị trí thanh địa chỉ trên màn hình trình duyệt qua ảnh chụp mẫu, không yêu cầu gõ địa chỉ.",
+    "hoat_dong_note": "Quan sát ảnh chụp một trang web mẫu và chỉ ra tiêu đề, hình ảnh, thanh địa chỉ."
+  },
+  "7": {
+    "muc_tieu_tri_tue": "Nhận biết được máy tìm kiếm dùng để tìm thông tin trên Internet qua ví dụ minh hoạ trực quan (gõ từ khoá → ra kết quả).",
+    "muc_tieu_van_dong": "Nêu được bằng lời một từ khoá quen thuộc muốn tìm kiếm (tên con vật, địa danh...), giáo viên/bạn học hỗ trợ thao tác gõ.",
+    "hoat_dong_note": "Cùng giáo viên/bạn học thực hiện tìm kiếm 1 từ khoá đơn giản và quan sát kết quả trả về."
+  },
+  "8": {
+    "muc_tieu_tri_tue": "Nhận biết được thư điện tử dùng để gửi lời nhắn cho người khác qua Internet, thông qua ví dụ hình ảnh trực quan.",
+    "muc_tieu_van_dong": "Chỉ ra được (bằng lời hoặc cử chỉ) các phần cơ bản của một email mẫu (người nhận, tiêu đề, nội dung) trên màn hình, không yêu cầu tự soạn thư.",
+    "hoat_dong_note": "Quan sát một email mẫu đã soạn sẵn và chỉ ra phần người nhận, phần tiêu đề, phần nội dung."
+  },
+  "9": {
+    "muc_tieu_tri_tue": "Nhận biết được một số tình huống không an toàn khi dùng Internet (kết bạn lạ, đường link lạ) qua tranh minh hoạ.",
+    "muc_tieu_van_dong": "Nêu được (bằng lời) một việc nên làm khi thấy tin nhắn/lời mời lạ (báo cho người lớn), không yêu cầu thao tác chặn/báo cáo trên máy.",
+    "hoat_dong_note": "Quan sát các tình huống tranh vẽ (an toàn/không an toàn) và chỉ ra tình huống nào cần báo người lớn."
+  },
+  "10": {
+    "muc_tieu_tri_tue": "Nhận biết được sơ đồ tư duy là hình vẽ có các nhánh giúp ghi nhớ ý chính, thông qua ví dụ mẫu có sẵn.",
+    "muc_tieu_van_dong": "Chỉ ra được (bằng lời hoặc cử chỉ) nhánh chính và nhánh phụ trên một sơ đồ tư duy mẫu đã vẽ sẵn, không yêu cầu tự vẽ nếu gặp khó khăn vận động tinh.",
+    "hoat_dong_note": "Quan sát một sơ đồ tư duy mẫu về chủ đề quen thuộc (ví dụ: các thành viên gia đình) và chỉ ra nhánh chính, nhánh phụ."
+  },
+  "11": {
+    "muc_tieu_tri_tue": "Nhận biết được sự khác nhau giữa chữ in đậm, in nghiêng, gạch chân qua ví dụ trực quan trên văn bản mẫu.",
+    "muc_tieu_van_dong": "Chỉ ra được (bằng lời hoặc cử chỉ) đoạn văn bản nào được căn giữa/căn trái trên văn bản mẫu, không yêu cầu tự thao tác định dạng nếu gặp khó khăn vận động tinh.",
+    "hoat_dong_note": "Quan sát một đoạn văn bản mẫu và chỉ ra chữ nào in đậm, chữ nào in nghiêng."
+  },
+  "12": {
+    "muc_tieu_tri_tue": "Nhận biết được thông tin trình bày dạng bảng (có hàng, có cột) qua ví dụ trực quan như thời khoá biểu.",
+    "muc_tieu_van_dong": "Chỉ ra được (bằng lời hoặc cử chỉ) một ô cụ thể trong bảng mẫu (ví dụ: môn học thứ Hai, tiết 1), không yêu cầu tự nhập liệu.",
+    "hoat_dong_note": "Quan sát bảng thời khoá biểu mẫu và chỉ ra một môn học theo hàng/cột được giáo viên yêu cầu."
+  },
+  "13": {
+    "muc_tieu_tri_tue": "Nhận biết được việc tìm và thay một từ trong văn bản qua ví dụ trực quan (trước – sau khi thay thế).",
+    "muc_tieu_van_dong": "Nêu được bằng lời một từ muốn tìm trong đoạn văn bản mẫu, giáo viên/bạn học hỗ trợ thao tác thực hiện.",
+    "hoat_dong_note": "Cùng giáo viên/bạn học tìm 1 từ quen thuộc trong đoạn văn bản mẫu và quan sát kết quả sau khi thay thế."
+  },
+  "14": {
+    "muc_tieu_tri_tue": "Nhận biết được các phần cơ bản của một sổ lưu niệm (ảnh, lời nhắn) qua ví dụ mẫu có sẵn.",
+    "muc_tieu_van_dong": "Chỉ ra được (bằng lời hoặc cử chỉ) muốn chèn ảnh nào vào trang sổ lưu niệm mẫu, giáo viên/bạn học hỗ trợ thao tác chèn.",
+    "hoat_dong_note": "Chọn 1 bức ảnh yêu thích (bằng lời hoặc cử chỉ) để cùng giáo viên/bạn học chèn vào trang sổ lưu niệm mẫu."
+  },
+  "15": {
+    "muc_tieu_tri_tue": "Nhận biết được thuật toán là các bước làm một việc quen thuộc (ví dụ: các bước đánh răng) qua ví dụ đời sống gần gũi.",
+    "muc_tieu_van_dong": "Sắp xếp lại được (bằng lời hoặc chỉ tay vào tranh) thứ tự đúng của 3-4 bước trong một việc quen thuộc đã được vẽ sẵn thành tranh rời.",
+    "hoat_dong_note": "Sắp xếp lại thứ tự các bước của một việc quen thuộc (ví dụ: pha một cốc nước chanh) từ các tranh rời cho trước."
+  },
+  "16": {
+    "muc_tieu_tri_tue": "Nhận biết được ví dụ về việc \"nếu... thì...\" trong đời sống (nếu trời mưa thì mang ô) qua tình huống quen thuộc.",
+    "muc_tieu_van_dong": "Nêu được bằng lời một tình huống \"nếu... thì...\" của bản thân, không yêu cầu biểu diễn bằng sơ đồ khối.",
+    "hoat_dong_note": "Kể lại một tình huống \"nếu... thì...\" quen thuộc trong cuộc sống của em (ví dụ: nếu đói thì ăn cơm)."
+  },
+  "17": {
+    "muc_tieu_tri_tue": "Nhận biết được chương trình máy tính là những gì con người viết ra để máy tính làm theo, qua ví dụ trực quan đơn giản (ví dụ: Scratch).",
+    "muc_tieu_van_dong": "Chỉ ra được (bằng lời hoặc cử chỉ) khối lệnh nào trong ví dụ mẫu làm nhân vật di chuyển, không yêu cầu tự kéo-thả khối lệnh nếu gặp khó khăn vận động tinh.",
+    "hoat_dong_note": "Quan sát một đoạn chương trình mẫu đơn giản (ví dụ Scratch) chạy thử và chỉ ra khối lệnh nào làm nhân vật di chuyển."
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "1": {
+    "muc_tieu_tri_tue": "Nhận biết được tên gọi và hình dạng một số thiết bị vào - ra quen thuộc (chuột, bàn phím, màn hình, loa) qua vật thật hoặc tranh minh hoạ.",
+    "muc_tieu_van_dong": "Chỉ ra được (bằng lời nói hoặc cử chỉ) thiết bị nào dùng để nghe, thiết bị nào dùng để nhìn trong tranh minh hoạ, không yêu cầu tự thao tác kết nối thiết bị.",
+    "hoat_dong_note": "Quan sát vật thật/tranh và chỉ ra tên gọi của từng thiết bị vào - ra quen thuộc (chuột, bàn phím, màn hình, loa)."
+  },
+  "2": {
+    "muc_tieu_tri_tue": "Nhận biết được một vài phần mềm quen thuộc đã từng dùng (phần mềm luyện gõ phím, Paint) qua hình ảnh biểu tượng (icon).",
+    "muc_tieu_van_dong": "Chỉ ra được (bằng lời hoặc cử chỉ) biểu tượng phần mềm quen thuộc trên màn hình mẫu, không yêu cầu tự thao tác mở nhiều bước.",
+    "hoat_dong_note": "Quan sát các biểu tượng phần mềm trên màn hình mẫu và chỉ ra tên phần mềm mình đã từng thấy hoặc dùng qua."
+  },
+  "3": {
+    "muc_tieu_tri_tue": "Nhận biết được tệp và thư mục qua hình ảnh biểu tượng trực quan (thư mục giống cặp hồ sơ, tệp giống tờ giấy).",
+    "muc_tieu_van_dong": "Chỉ ra được (bằng lời hoặc cử chỉ) đâu là biểu tượng thư mục, đâu là biểu tượng tệp trên màn hình mẫu, không yêu cầu tự thao tác tạo/di chuyển.",
+    "hoat_dong_note": "Quan sát màn hình mẫu và chỉ ra đâu là thư mục, đâu là tệp dựa theo hình biểu tượng."
+  },
+  "4": {
+    "muc_tieu_tri_tue": "Nhận biết được một số mạng xã hội quen thuộc (Facebook, YouTube, Zalo) qua hình ảnh biểu tượng (logo).",
+    "muc_tieu_van_dong": "Nêu được bằng lời tên một mạng xã hội mà em hoặc người thân từng dùng, không yêu cầu tự thao tác đăng nhập/sử dụng.",
+    "hoat_dong_note": "Quan sát các logo mạng xã hội quen thuộc và gọi đúng tên từng mạng xã hội."
+  },
+  "5": {
+    "muc_tieu_tri_tue": "Nhận biết được một tình huống trên mạng là an toàn hay không an toàn qua tranh minh hoạ đơn giản (ví dụ: người lạ nhắn tin).",
+    "muc_tieu_van_dong": "Nêu được bằng lời việc nên làm khi gặp tình huống không an toàn trên mạng (báo người lớn), không yêu cầu thao tác chặn/báo cáo trên máy.",
+    "hoat_dong_note": "Quan sát các tình huống tranh vẽ và chỉ ra tình huống nào an toàn, tình huống nào cần báo người lớn."
+  },
+  "6": {
+    "muc_tieu_tri_tue": "Nhận biết được bảng tính gồm các ô xếp theo hàng và cột, qua ví dụ trực quan như bảng điểm lớp học.",
+    "muc_tieu_van_dong": "Chỉ ra được (bằng lời hoặc cử chỉ) một ô cụ thể trên bảng tính mẫu (ví dụ: điểm môn Toán của một bạn), không yêu cầu tự nhập liệu.",
+    "hoat_dong_note": "Quan sát một bảng tính mẫu (ví dụ bảng điểm) và chỉ ra ô chứa thông tin được giáo viên yêu cầu."
+  },
+  "7": {
+    "muc_tieu_tri_tue": "Nhận biết được bảng tính có thể tự tính toán ra kết quả (ví dụ: tổng điểm) qua ví dụ trực quan trước – sau khi tính.",
+    "muc_tieu_van_dong": "Nêu được bằng lời phép tính đơn giản (cộng, trừ) muốn thực hiện trên bảng tính mẫu, giáo viên/bạn học hỗ trợ thao tác nhập công thức.",
+    "hoat_dong_note": "Quan sát bảng tính mẫu tính tổng tự động và nêu lại kết quả hiển thị."
+  },
+  "8": {
+    "muc_tieu_tri_tue": "Nhận biết được một số hàm quen thuộc (SUM, MAX, MIN) dùng để làm gì qua ví dụ trực quan (SUM = cộng, MAX = số lớn nhất).",
+    "muc_tieu_van_dong": "Chỉ ra được (bằng lời hoặc cử chỉ) kết quả nào là lớn nhất/nhỏ nhất trong một dãy số cho trước, không yêu cầu tự gõ công thức hàm.",
+    "hoat_dong_note": "Quan sát một dãy số mẫu và chỉ ra số lớn nhất, số nhỏ nhất trước khi đối chiếu với kết quả hàm MAX/MIN."
+  },
+  "9": {
+    "muc_tieu_tri_tue": "Nhận biết được cách trình bày bảng tính đẹp hơn (tô màu, kẻ khung) qua ví dụ trực quan trước – sau khi trình bày.",
+    "muc_tieu_van_dong": "Chỉ ra được (bằng lời hoặc cử chỉ) muốn tô màu ô nào trên bảng tính mẫu, giáo viên/bạn học hỗ trợ thao tác thực hiện.",
+    "hoat_dong_note": "Chọn (bằng lời hoặc cử chỉ) 1 ô trên bảng tính mẫu muốn tô màu, cùng giáo viên/bạn học thực hiện."
+  },
+  "10": {
+    "muc_tieu_tri_tue": "Nhận biết được một bảng tính hoàn chỉnh có đầy đủ tiêu đề, số liệu, kết quả tính toán qua ví dụ mẫu.",
+    "muc_tieu_van_dong": "Chỉ ra được (bằng lời hoặc cử chỉ) phần tiêu đề, phần số liệu trên bảng tính mẫu đã hoàn thiện, không yêu cầu tự chỉnh sửa.",
+    "hoat_dong_note": "Quan sát một bảng tính quản lí tài chính mẫu đã hoàn thiện và chỉ ra phần tiêu đề, phần tổng thu - chi."
+  },
+  "11": {
+    "muc_tieu_tri_tue": "Nhận biết được một bài trình chiếu gồm nhiều trang (slide) nối tiếp nhau qua ví dụ trực quan.",
+    "muc_tieu_van_dong": "Chỉ ra được (bằng lời hoặc cử chỉ) muốn chuyển sang trang chiếu tiếp theo, giáo viên/bạn học hỗ trợ thao tác chuyển trang.",
+    "hoat_dong_note": "Xem một bài trình chiếu mẫu và chỉ ra (bằng lời hoặc cử chỉ) khi nào muốn chuyển sang trang tiếp theo."
+  },
+  "12": {
+    "muc_tieu_tri_tue": "Nhận biết được sự khác nhau giữa 1 trang chiếu có trang trí đẹp và 1 trang chiếu đơn giản qua ví dụ so sánh trực quan.",
+    "muc_tieu_van_dong": "Chỉ ra được (bằng lời hoặc cử chỉ) muốn thêm hình ảnh nào vào trang chiếu mẫu, giáo viên/bạn học hỗ trợ thao tác chèn.",
+    "hoat_dong_note": "Chọn (bằng lời hoặc cử chỉ) 1 hình ảnh yêu thích để cùng giáo viên/bạn học chèn vào trang chiếu mẫu."
+  },
+  "14": {
+    "muc_tieu_tri_tue": "Nhận biết được việc tìm kiếm lần lượt từng vị trí (tìm tuần tự) qua ví dụ đời sống gần gũi (tìm tên bạn trong danh sách lớp từ trên xuống).",
+    "muc_tieu_van_dong": "Chỉ ra được (bằng cử chỉ hoặc lời nói) từng bước tìm kiếm lần lượt trên một dãy thẻ tên/tranh, không yêu cầu thao tác trên máy tính.",
+    "hoat_dong_note": "Cùng tìm tên một bạn trong một danh sách ngắn (5-6 tên) bằng cách xem lần lượt từng tên từ đầu."
+  },
+  "15": {
+    "muc_tieu_tri_tue": "Nhận biết được cách tìm kiếm nhanh hơn khi danh sách đã sắp xếp (tìm ở giữa trước) qua ví dụ trực quan đơn giản.",
+    "muc_tieu_van_dong": "Chỉ ra được (bằng cử chỉ) vị trí giữa của một dãy số/thẻ đã sắp xếp, không yêu cầu tính toán số học phức tạp.",
+    "hoat_dong_note": "Cùng chơi trò đoán số trong khoảng 1-10 bằng cách đoán số ở giữa trước, thu hẹp dần phạm vi."
+  },
+  "16": {
+    "muc_tieu_tri_tue": "Nhận biết được việc sắp xếp các đồ vật từ nhỏ đến lớn (hoặc ngược lại) qua ví dụ trực quan gần gũi (xếp que tính từ ngắn đến dài).",
+    "muc_tieu_van_dong": "Sắp xếp lại được (bằng cử chỉ, chỉ tay) một số đồ vật/thẻ số theo thứ tự từ nhỏ đến lớn với sự hỗ trợ của giáo viên/bạn học.",
+    "hoat_dong_note": "Sắp xếp lại 3-4 thẻ số hoặc que tính theo thứ tự từ nhỏ đến lớn."
+  }
+}

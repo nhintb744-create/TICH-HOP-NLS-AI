@@ -26,6 +26,10 @@ def index():
 def process():
     khoi = request.form.get("khoi")
     file = request.files.get("giao_an")
+    include_hskt = request.form.get("include_hskt") == "on"
+    disability_type = request.form.get("disability_type", "both")
+    if disability_type not in ("both", "tri_tue", "van_dong"):
+        disability_type = "both"
 
     if khoi not in AVAILABLE_KHOI:
         flash("Khối không hợp lệ.")
@@ -42,7 +46,8 @@ def process():
     file.save(input_path)
 
     try:
-        log = integrate_docx(input_path, output_path, khoi)
+        log = integrate_docx(input_path, output_path, khoi, include_hskt=include_hskt,
+                              disability_type=disability_type)
     except Exception as e:
         flash(f"Có lỗi khi xử lý file: {e}")
         return redirect(url_for("index"))

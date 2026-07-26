@@ -305,6 +305,184 @@ def process_document_xml(content, db):
     return new_content, log
 
 
+RED = "FF0000"
+
+
+def _heading_para_i(pid, text):
+    return (f'<w:p w14:paraId="{pid}" w14:textId="77777777" w:rsidR="00F5643D" '
+            f'w:rsidRDefault="00F5643D"><w:pPr><w:rPr><w:rFonts w:ascii="Times New Roman" '
+            f'w:hAnsi="Times New Roman"/><w:i/><w:color w:val="{RED}"/><w:sz w:val="26"/></w:rPr></w:pPr>'
+            f'<w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>'
+            f'<w:i/><w:color w:val="{RED}"/><w:sz w:val="26"/></w:rPr>'
+            f'<w:t>{_esc(text)}</w:t></w:r></w:p>')
+
+
+def _bullet_para_i(pid, text):
+    return (f'<w:p w14:paraId="{pid}" w14:textId="77777777" w:rsidR="00F5643D" '
+            f'w:rsidRDefault="00F5643D"><w:pPr><w:rPr><w:rFonts w:ascii="Times New Roman" '
+            f'w:hAnsi="Times New Roman"/><w:i/><w:color w:val="{RED}"/><w:sz w:val="26"/></w:rPr></w:pPr>'
+            f'<w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>'
+            f'<w:i/><w:color w:val="{RED}"/><w:sz w:val="26"/></w:rPr>'
+            f'<w:t xml:space="preserve">+ {_esc(text)}</w:t></w:r></w:p>')
+
+
+def _hskt_activity_note_para(pid, label, text):
+    return (f'<w:p w14:paraId="{pid}" w14:textId="77777777" w:rsidR="00F5643D" '
+            f'w:rsidRDefault="00F5643D"><w:pPr><w:rPr><w:rFonts w:ascii="Times New Roman" '
+            f'w:hAnsi="Times New Roman"/><w:i/><w:color w:val="{RED}"/><w:sz w:val="26"/></w:rPr></w:pPr>'
+            f'<w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>'
+            f'<w:color w:val="{RED}"/><w:sz w:val="26"/></w:rPr><w:t xml:space="preserve">- </w:t></w:r>'
+            f'<w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman"/>'
+            f'<w:i/><w:color w:val="{RED}"/><w:sz w:val="26"/></w:rPr>'
+            f'<w:t xml:space="preserve">[Dành cho HSKT hòa nhập{" - " + _esc(label) if label else ""}]: '
+            f'{_esc(text)}</w:t></w:r></w:p>')
+
+
+def process_hskt_xml(content, hskt_db, disability_type="both"):
+    """Chèn nội dung điều chỉnh cho học sinh khuyết tật hòa nhập (HSKT) —
+    tô đỏ, in nghiêng. hskt_db keyed theo bài (vd '1', '9a') -> {
+        muc_tieu_tri_tue, muc_tieu_van_dong,
+        hoat_dong_note (kiểu cũ, 1 ghi chú chung) HOẶC
+        hoat_dong_note_tri_tue + hoat_dong_note_van_dong (kiểu mới, tách riêng)
+    }
+    disability_type: "both" | "tri_tue" | "van_dong" — chọn chèn loại nào.
+    Trả về (new_content, log_lines).
+    """
+    include_tri_tue = disability_type in ("both", "tri_tue")
+    include_van_dong = disability_type in ("both", "van_dong")
+
+    def find_p_start(pos):
+        idx = content.rfind('<w:p ', 0, pos)
+        idx2 = content.rfind('<w:p>', 0, pos)
+        return max(idx, idx2)
+
+    def find_p_end(pos):
+        idx = content.find('</w:p>', pos)
+        return idx + len('</w:p>')
+
+    tbl_events = [(m.start(), m.group() == '<w:tbl>')
+                  for m in re.finditer(r'<w:tbl>|</w:tbl>', content)]
+
+    def in_table(pos):
+        d = 0
+        for p, o in tbl_events:
+            if p >= pos:
+                break
+            d += 1 if o else -1
+        return d > 0
+
+    bai_pat = re.compile(r'<w:t[^>]*>\s*BÀI\s*(\d+)(a?)[^<]{0,150}</w:t>')
+    bai_matches = list(bai_pat.finditer(content))
+    boundaries = [m.start() for m in bai_matches] + [len(content)]
+    segments = []
+    seen = set()
+    for i, m in enumerate(bai_matches):
+        key = m.group(1) + m.group(2)
+        if key in seen:
+            continue
+        seen.add(key)
+        segments.append((key, boundaries[i], boundaries[i + 1]))
+
+    pc_pat = re.compile(r'<w:t[^>]*>[^<]{0,10}[Pp]hẩm chất')
+    hd_pat = re.compile(r'<w:t[^>]*>([^<]{0,10}Hoạt động\s*\d+[:\.][^<]{0,80})</w:t>')
+    mt_pat = re.compile(r'<w:t[^>]*>[^<]{0,10}Mục tiêu[^<]*</w:t>')
+
+    ops = []
+    pid_counter = 93000000
+    log = []
+
+    for key, start, end in segments:
+        seg = content[start:end]
+        entry = hskt_db.get(key)
+        if not entry:
+            continue
+
+        pc_m = pc_pat.search(seg)
+        if pc_m:
+            abs_pos = start + pc_m.start()
+            p_s = find_p_start(abs_pos)
+            heading_text = {
+                "both": "Mục tiêu điều chỉnh cho học sinh khuyết tật trí tuệ và khuyết tật vận động:",
+                "tri_tue": "Mục tiêu điều chỉnh cho học sinh khuyết tật trí tuệ:",
+                "van_dong": "Mục tiêu điều chỉnh cho học sinh khuyết tật vận động:",
+            }[disability_type]
+            pid1 = pid_counter; pid_counter += 1
+            parts = [_heading_para_i(pid1, heading_text)]
+            if include_tri_tue and entry.get("muc_tieu_tri_tue"):
+                pid2 = pid_counter; pid_counter += 1
+                parts.append(_bullet_para_i(pid2, entry["muc_tieu_tri_tue"]))
+            if include_van_dong and entry.get("muc_tieu_van_dong"):
+                pid3 = pid_counter; pid_counter += 1
+                parts.append(_bullet_para_i(pid3, entry["muc_tieu_van_dong"]))
+            ops.append((p_s, p_s, ''.join(parts)))
+            log.append(f"Bài {key}: chèn mục tiêu HSKT ({disability_type})")
+        else:
+            log.append(f"Bài {key}: không tìm thấy 'Phẩm chất' cho mục tiêu HSKT")
+
+        hd_all = list(hd_pat.finditer(seg))
+        hd_matches = [m for m in hd_all if not in_table(start + m.start())]
+        if not hd_matches:
+            log.append(f"Bài {key}: không tìm thấy Hoạt động cho ghi chú HSKT")
+            continue
+        hd_bounds = []
+        for i, hm in enumerate(hd_matches):
+            hs = hm.start()
+            he = hd_matches[i + 1].start() if i + 1 < len(hd_matches) else len(seg)
+            hd_bounds.append((hm.group(1), hs, he))
+
+        has_split = "hoat_dong_note_tri_tue" in entry and "hoat_dong_note_van_dong" in entry
+        if has_split:
+            score_parts = []
+            if include_tri_tue:
+                score_parts.append(entry["hoat_dong_note_tri_tue"])
+            if include_van_dong:
+                score_parts.append(entry["hoat_dong_note_van_dong"])
+            note_text_for_scoring = ' '.join(score_parts)
+        else:
+            note_text_for_scoring = entry.get("hoat_dong_note", "")
+
+        note_kw = _keywords(note_text_for_scoring)
+        scores = [len(note_kw & _keywords(_strip_tags(seg[hs:he]))) for _, hs, he in hd_bounds]
+        best_idx = max(range(len(hd_bounds)), key=lambda i: (scores[i], -i))
+        title, hs, he = hd_bounds[best_idx]
+
+        mt_m = mt_pat.search(seg[hs:he])
+        if mt_m:
+            pe = find_p_end(start + hs + mt_m.start())
+            parts = []
+            if has_split:
+                if include_tri_tue:
+                    pid1 = pid_counter; pid_counter += 1
+                    parts.append(_hskt_activity_note_para(pid1, "trí tuệ", entry["hoat_dong_note_tri_tue"]))
+                if include_van_dong:
+                    pid2 = pid_counter; pid_counter += 1
+                    parts.append(_hskt_activity_note_para(pid2, "vận động", entry["hoat_dong_note_van_dong"]))
+            else:
+                pid1 = pid_counter; pid_counter += 1
+                parts.append(_hskt_activity_note_para(pid1, "", entry.get("hoat_dong_note", "")))
+            if parts:
+                ops.append((pe, pe, ''.join(parts)))
+                log.append(f"Bài {key}: ghi chú HSKT -> '{title.strip()}'")
+        else:
+            log.append(f"Bài {key}: không tìm thấy 'Mục tiêu' trong hoạt động đã chọn")
+
+    events = sorted(ops, key=lambda x: (x[0], x[1]))
+    cleaned = []
+    last_end = -1
+    for s, e, text in events:
+        if s < last_end:
+            continue
+        cleaned.append((s, e, text))
+        last_end = max(last_end, e)
+
+    events = sorted(cleaned, key=lambda x: x[0], reverse=True)
+    new_content = content
+    for s, e, text in events:
+        new_content = new_content[:s] + text + new_content[e:]
+
+    return new_content, log
+
+
 def merge_runs(unpacked_dir):
     """Gọi script merge_runs.py có sẵn trong môi trường Claude nếu tồn tại;
     nếu không có, bỏ qua bước này (vẫn hoạt động, chỉ kém tối ưu hơn với các
@@ -315,12 +493,22 @@ def merge_runs(unpacked_dir):
                         capture_output=True)
 
 
-def integrate_docx(input_path, output_path, khoi):
-    """Hàm chính: nhận file .docx đầu vào, khối (6/7/8/9), trả về file đã tích hợp."""
+def integrate_docx(input_path, output_path, khoi, include_hskt=False, disability_type="both"):
+    """Hàm chính: nhận file .docx đầu vào, khối (6/7/8/9), trả về file đã tích hợp.
+    include_hskt=True: đồng thời chèn nội dung điều chỉnh cho học sinh khuyết tật
+    hòa nhập (HSKT), nếu có file data/khoiN_hskt.json tương ứng.
+    disability_type: "both" | "tri_tue" | "van_dong" — loại khuyết tật cần tích hợp."""
     here = os.path.dirname(os.path.abspath(__file__))
     db_path = os.path.join(here, "data", f"khoi{khoi}.json")
     with open(db_path, encoding="utf-8") as f:
         db = json.load(f)
+
+    hskt_db = None
+    if include_hskt:
+        hskt_path = os.path.join(here, "data", f"khoi{khoi}_hskt.json")
+        if os.path.exists(hskt_path):
+            with open(hskt_path, encoding="utf-8") as f:
+                hskt_db = json.load(f)
 
     with tempfile.TemporaryDirectory() as tmp:
         unpacked = os.path.join(tmp, "unpacked")
@@ -335,6 +523,13 @@ def integrate_docx(input_path, output_path, khoi):
             content = f.read()
 
         new_content, log = process_document_xml(content, db)
+
+        if hskt_db is not None:
+            new_content, hskt_log = process_hskt_xml(new_content, hskt_db, disability_type)
+            log.append("--- Học sinh khuyết tật hòa nhập (HSKT) ---")
+            log.extend(hskt_log)
+        elif include_hskt:
+            log.append(f"(Chưa có dữ liệu HSKT cho khối {khoi} — bỏ qua phần này)")
 
         with open(doc_xml_path, "w", encoding="utf-8") as f:
             f.write(new_content)

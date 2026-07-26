@@ -45,6 +45,21 @@
     <label for="giao_an">File giáo án (.docx, gộp tất cả các bài)</label>
     <input type="file" name="giao_an" id="giao_an" accept=".docx" required>
 
+    <label style="display:flex; align-items:center; gap:8px; font-weight:400; margin-bottom:12px;">
+      <input type="checkbox" name="include_hskt" id="include_hskt" style="width:auto; margin:0;"
+             onchange="document.getElementById('hskt_type_wrap').style.display = this.checked ? 'block' : 'none';">
+      Đồng thời tích hợp nội dung cho học sinh khuyết tật hòa nhập (HSKT)
+    </label>
+
+    <div id="hskt_type_wrap" style="display:none; margin-bottom:20px; padding-left: 4px;">
+      <label for="disability_type" style="font-weight:600;">Loại khuyết tật cần tích hợp</label>
+      <select name="disability_type" id="disability_type">
+        <option value="both">Cả trí tuệ và vận động</option>
+        <option value="tri_tue">Chỉ khuyết tật trí tuệ</option>
+        <option value="van_dong">Chỉ khuyết tật vận động</option>
+      </select>
+    </div>
+
     <button type="submit">Tích hợp ngay</button>
   </form>
 

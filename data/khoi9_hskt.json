@@ -1,0 +1,104 @@
+{
+  "1": {
+    "muc_tieu_tri_tue": "Nhận biết được một vài thiết bị có gắn bộ xử lí thông tin quen thuộc trong đời sống (điện thoại, ti vi thông minh) qua hình ảnh minh hoạ.",
+    "muc_tieu_van_dong": "Nêu được bằng lời ví dụ về một thiết bị công nghệ đã thay đổi cách con người làm việc/học tập, dựa trên gợi ý hình ảnh.",
+    "hoat_dong_note_tri_tue": "Quan sát tranh các thiết bị công nghệ quen thuộc và chỉ ra thiết bị nào em từng thấy/dùng.",
+    "hoat_dong_note_van_dong": "Kể bằng lời một ví dụ về nơi có thiết bị gắn bộ xử lí thông tin mà em từng gặp (nhà, trường, bệnh viện...)."
+  },
+  "2": {
+    "muc_tieu_tri_tue": "Nhận biết được có thông tin đúng và thông tin sai trên mạng qua ví dụ trực quan so sánh.",
+    "muc_tieu_van_dong": "Giải thích được bằng lời vì sao cần kiểm tra độ tin cậy của một thông tin trước khi tin/chia sẻ, có ví dụ minh hoạ.",
+    "hoat_dong_note_tri_tue": "Quan sát 2 ví dụ thông tin (1 đúng, 1 sai) và chỉ ra thông tin nào đáng tin hơn.",
+    "hoat_dong_note_van_dong": "Giải thích bằng lời lý do vì sao một thông tin cho trước có vẻ không đáng tin cậy."
+  },
+  "3": {
+    "muc_tieu_tri_tue": "Nhận biết được việc tìm thông tin đúng giúp giải quyết vấn đề qua ví dụ trực quan gần gũi.",
+    "muc_tieu_van_dong": "Đánh giá được bằng lời chất lượng của một thông tin cho trước (mới/cũ, đầy đủ/thiếu) dựa trên tiêu chí gợi ý.",
+    "hoat_dong_note_tri_tue": "Xem ví dụ về một thông tin hữu ích và chỉ ra vì sao nó giúp ích cho việc cần làm.",
+    "hoat_dong_note_van_dong": "Đánh giá bằng lời 1 nguồn thông tin cho trước theo tiêu chí: mới hay cũ, đầy đủ hay thiếu."
+  },
+  "4": {
+    "muc_tieu_tri_tue": "Nhận biết được một số việc không nên làm khi dùng Internet (tải phim lậu, dùng ảnh người khác không xin phép) qua tranh minh hoạ.",
+    "muc_tieu_van_dong": "Trình bày được bằng lời một tác động tiêu cực của công nghệ số đến đời sống, có ví dụ minh hoạ.",
+    "hoat_dong_note_tri_tue": "Quan sát các tình huống tranh vẽ và chỉ ra hành vi nào vi phạm pháp luật/đạo đức.",
+    "hoat_dong_note_van_dong": "Trình bày bằng lời hậu quả có thể xảy ra khi vi phạm 1 quy định pháp lí về sử dụng Internet (ví dụ: chia sẻ thông tin sai sự thật)."
+  },
+  "5": {
+    "muc_tieu_tri_tue": "Nhận biết được phần mềm mô phỏng giúp xem trước sự vật/hiện tượng mà không cần thực tế qua ví dụ trực quan (mô phỏng hệ mặt trời).",
+    "muc_tieu_van_dong": "Nêu được bằng lời một ví dụ phần mềm mô phỏng và lợi ích của nó, dựa trên gợi ý hình ảnh/video.",
+    "hoat_dong_note_tri_tue": "Xem một đoạn mô phỏng ngắn (ví dụ chuyển động Trái Đất quay quanh Mặt Trời) và mô tả lại điều quan sát được.",
+    "hoat_dong_note_van_dong": "Nêu bằng lời một tình huống trong đời sống có thể dùng phần mềm mô phỏng để tìm hiểu trước khi làm thật."
+  },
+  "6": {
+    "muc_tieu_tri_tue": "Nhận biết được các nút điều khiển cơ bản trên phần mềm mô phỏng (chạy, dừng, đặt lại) qua hình ảnh trực quan.",
+    "muc_tieu_van_dong": "Nêu được bằng lời điều đã quan sát/khám phá được khi cùng bạn học thao tác với phần mềm mô phỏng.",
+    "hoat_dong_note_tri_tue": "Chỉ ra (bằng lời hoặc cử chỉ) nút nào dùng để chạy, nút nào dùng để dừng trên phần mềm mô phỏng mẫu.",
+    "hoat_dong_note_van_dong": "Kể lại bằng lời một điều mới biết được sau khi xem bạn học thao tác với phần mềm mô phỏng."
+  },
+  "7": {
+    "muc_tieu_tri_tue": "Nhận biết được có thể đính ảnh, video vào sơ đồ tư duy để trình bày rõ hơn qua ví dụ trực quan.",
+    "muc_tieu_van_dong": "Nêu được bằng lời ảnh/video nào phù hợp để đính vào một nhánh sơ đồ tư duy mẫu, giáo viên/bạn học hỗ trợ thao tác chèn.",
+    "hoat_dong_note_tri_tue": "Quan sát một sơ đồ tư duy mẫu có đính ảnh và chỉ ra ảnh đó minh hoạ cho nhánh nào.",
+    "hoat_dong_note_van_dong": "Đề xuất bằng lời 1 hình ảnh phù hợp để minh hoạ cho một nhánh trong sơ đồ tư duy mẫu."
+  },
+  "8": {
+    "muc_tieu_tri_tue": "Nhận biết được một bài trình chiếu có hình ảnh, biểu đồ sẽ dễ hiểu hơn qua ví dụ so sánh trực quan.",
+    "muc_tieu_van_dong": "Nêu được bằng lời lý do nên dùng hình ảnh/biểu đồ thay vì chỉ dùng chữ trong một trang trình bày cụ thể.",
+    "hoat_dong_note_tri_tue": "So sánh 2 trang trình bày (1 chỉ có chữ, 1 có thêm hình ảnh) và chỉ ra trang nào dễ hiểu hơn.",
+    "hoat_dong_note_van_dong": "Giải thích bằng lời vì sao trang trình bày có hình ảnh/biểu đồ dễ hiểu hơn trang chỉ có chữ."
+  },
+  "9a": {
+    "muc_tieu_tri_tue": "Nhận biết được việc kiểm tra dữ liệu nhập vào có đúng hay không qua ví dụ trực quan (số điểm hợp lệ/không hợp lệ).",
+    "muc_tieu_van_dong": "Nêu được bằng lời một quy tắc kiểm tra dữ liệu hợp lệ đơn giản (ví dụ: điểm phải từ 0-10), giáo viên/bạn học hỗ trợ thao tác cài đặt.",
+    "hoat_dong_note_tri_tue": "Quan sát các giá trị mẫu và chỉ ra giá trị nào hợp lệ, giá trị nào không hợp lệ (ví dụ: điểm số).",
+    "hoat_dong_note_van_dong": "Đề xuất bằng lời 1 quy tắc để kiểm tra dữ liệu nhập vào có hợp lệ hay không cho một cột dữ liệu mẫu."
+  },
+  "10a": {
+    "muc_tieu_tri_tue": "Nhận biết được việc đếm số lượng theo điều kiện (ví dụ: đếm số bạn đạt điểm giỏi) qua ví dụ trực quan.",
+    "muc_tieu_van_dong": "Nêu được bằng lời kết quả dự đoán khi đếm theo 1 điều kiện cho trước trên bảng dữ liệu mẫu, đối chiếu với kết quả hàm COUNTIF thật.",
+    "hoat_dong_note_tri_tue": "Đếm cùng giáo viên số lượng giá trị thoả điều kiện cho trước trên một danh sách ngắn.",
+    "hoat_dong_note_van_dong": "Dự đoán bằng lời kết quả đếm theo điều kiện trên bảng dữ liệu mẫu trước khi xem kết quả hàm COUNTIF."
+  },
+  "11a": {
+    "muc_tieu_tri_tue": "Nhận biết được việc cộng tổng theo điều kiện (ví dụ: tổng tiền chi cho ăn uống) qua ví dụ trực quan.",
+    "muc_tieu_van_dong": "Nêu được bằng lời kết quả dự đoán khi tính tổng theo 1 điều kiện cho trước trên bảng dữ liệu mẫu, đối chiếu với kết quả hàm SUMIF thật.",
+    "hoat_dong_note_tri_tue": "Cộng cùng giáo viên các giá trị thoả điều kiện cho trước trên một danh sách ngắn.",
+    "hoat_dong_note_van_dong": "Dự đoán bằng lời kết quả tính tổng theo điều kiện trên bảng dữ liệu mẫu trước khi xem kết quả hàm SUMIF."
+  },
+  "12a": {
+    "muc_tieu_tri_tue": "Nhận biết được ví dụ về việc \"nếu đúng thì...\" trong đời sống qua tình huống quen thuộc (nếu đủ tiền thì mua được).",
+    "muc_tieu_van_dong": "Giải thích được bằng lời kết quả của hàm IF trong một ví dụ đơn giản cho trước (nếu điểm ≥5 thì Đạt, ngược lại Chưa đạt).",
+    "hoat_dong_note_tri_tue": "Nêu bằng lời một tình huống \"nếu... thì...\" quen thuộc trong cuộc sống của em.",
+    "hoat_dong_note_van_dong": "Giải thích bằng lời kết quả của hàm IF cho 2-3 giá trị mẫu (ví dụ: điểm 7 thì kết quả là gì, điểm 3 thì kết quả là gì)."
+  },
+  "13a": {
+    "muc_tieu_tri_tue": "Nhận biết được một bảng tính quản lí tài chính hoàn chỉnh có đủ khoản thu, khoản chi, tổng cộng qua ví dụ mẫu.",
+    "muc_tieu_van_dong": "Nêu được bằng lời nhận xét về tình hình thu - chi trên một bảng tính mẫu đã hoàn thiện (thu nhiều hơn chi hay ngược lại).",
+    "hoat_dong_note_tri_tue": "Quan sát bảng tính quản lí tài chính mẫu và chỉ ra cột nào là khoản thu, cột nào là khoản chi.",
+    "hoat_dong_note_van_dong": "Nhận xét bằng lời về bảng tính quản lí tài chính mẫu: thu có lớn hơn chi không, dựa vào đâu để biết."
+  },
+  "14": {
+    "muc_tieu_tri_tue": "Nhận biết được có thể mô tả các bước giải quyết vấn đề bằng tranh vẽ hoặc lời nói, qua ví dụ trực quan quen thuộc.",
+    "muc_tieu_van_dong": "Trình bày lại được bằng lời các bước giải quyết một vấn đề quen thuộc (3-4 bước) theo đúng thứ tự.",
+    "hoat_dong_note_tri_tue": "Sắp xếp lại các bước (dạng tranh rời) của một việc quen thuộc theo đúng thứ tự.",
+    "hoat_dong_note_van_dong": "Trình bày lại bằng lời quy trình các bước giải quyết một vấn đề đơn giản đã học."
+  },
+  "15": {
+    "muc_tieu_tri_tue": "Nhận biết được máy tính có thể giúp thực hiện một phần công việc (ví dụ: tính toán nhanh) qua ví dụ trực quan.",
+    "muc_tieu_van_dong": "Giải thích được bằng lời một bước trong quy trình giải quyết vấn đề nào nên giao cho máy tính thực hiện và vì sao.",
+    "hoat_dong_note_tri_tue": "Quan sát một ví dụ và chỉ ra bước nào con người làm, bước nào máy tính làm.",
+    "hoat_dong_note_van_dong": "Giải thích bằng lời vì sao một bước cụ thể trong bài toán nên giao cho máy tính (nhanh, chính xác hơn)."
+  },
+  "16": {
+    "muc_tieu_tri_tue": "Nhận biết được chương trình máy tính là những lệnh máy tính làm theo, qua ví dụ trực quan đơn giản (kéo-thả khối lệnh).",
+    "muc_tieu_van_dong": "Trình bày lại được bằng lời chức năng của một khối lệnh đơn giản trong chương trình mẫu (di chuyển, rẽ nhánh, lặp).",
+    "hoat_dong_note_tri_tue": "Quan sát một chương trình mẫu chạy thử và chỉ ra khối lệnh nào làm nhân vật di chuyển.",
+    "hoat_dong_note_van_dong": "Giải thích bằng lời chức năng của khối lệnh rẽ nhánh/lặp trong một chương trình mẫu đơn giản."
+  },
+  "17": {
+    "muc_tieu_tri_tue": "Nhận biết được tên một số nghề liên quan đến tin học (lập trình viên, thiết kế web) qua hình ảnh minh hoạ.",
+    "muc_tieu_van_dong": "Trình bày lại được bằng lời công việc chính của một nhóm nghề tin học mà em quan tâm, dựa trên thông tin gợi ý.",
+    "hoat_dong_note_tri_tue": "Quan sát hình ảnh minh hoạ các nghề tin học và gọi đúng tên nghề nghiệp.",
+    "hoat_dong_note_van_dong": "Nêu bằng lời ý kiến cá nhân (thích/không thích) về một nhóm nghề tin học và lý do."
+  }
+}

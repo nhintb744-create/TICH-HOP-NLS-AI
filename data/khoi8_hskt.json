@@ -1,0 +1,98 @@
+{
+  "1": {
+    "muc_tieu_tri_tue": "Nhận biết được một vài công cụ tính toán qua các thời kỳ (bàn tính, máy tính bỏ túi, máy tính) qua hình ảnh minh hoạ.",
+    "muc_tieu_van_dong": "Trình bày lại được bằng lời sự thay đổi của công cụ tính toán qua các thời kỳ (từ đơn giản đến hiện đại) dựa trên hình ảnh gợi ý, không yêu cầu thao tác viết/vẽ dòng thời gian.",
+    "hoat_dong_note_tri_tue": "Quan sát tranh các công cụ tính toán qua từng thời kỳ và chỉ ra công cụ nào có trước, công cụ nào có sau.",
+    "hoat_dong_note_van_dong": "Nêu bằng lời 1-2 điểm khác nhau giữa bàn tính ngày xưa và máy tính ngày nay dựa trên hình ảnh minh hoạ."
+  },
+  "2": {
+    "muc_tieu_tri_tue": "Nhận biết được thông tin trên môi trường số rất nhiều và đa dạng (chữ, ảnh, video) qua ví dụ quen thuộc.",
+    "muc_tieu_van_dong": "Nêu được bằng lời một đặc điểm của thông tin số (nhiều, nhanh, đa dạng) và cho ví dụ minh hoạ từ trải nghiệm cá nhân.",
+    "hoat_dong_note_tri_tue": "Quan sát các ví dụ hình ảnh/video/văn bản và chỉ ra đâu là thông tin dạng chữ, đâu là dạng hình ảnh.",
+    "hoat_dong_note_van_dong": "Kể lại bằng lời một lần bản thân tìm thấy quá nhiều thông tin khi tra cứu trên mạng và cảm nhận của em."
+  },
+  "3": {
+    "muc_tieu_tri_tue": "Nhận biết được việc tìm thông tin giúp giải quyết một vấn đề cụ thể qua ví dụ trực quan gần gũi.",
+    "muc_tieu_van_dong": "Nêu được bằng lời lợi ích của việc tìm được thông tin đúng khi giải quyết một nhiệm vụ cụ thể, có ví dụ minh hoạ từ bài học hoặc đời sống.",
+    "hoat_dong_note_tri_tue": "Xem một ví dụ (tranh/video) về việc tìm thông tin giúp giải quyết vấn đề và chỉ ra thông tin nào hữu ích.",
+    "hoat_dong_note_van_dong": "Nêu bằng lời (hoặc chỉ trên màn hình bằng con trỏ) từ khoá phù hợp để tìm thông tin cho một nhiệm vụ cụ thể, giáo viên/bạn học hỗ trợ thao tác gõ."
+  },
+  "4": {
+    "muc_tieu_tri_tue": "Nhận biết được một số hành vi không nên làm khi dùng công nghệ số (quay phim, chụp ảnh người khác khi chưa được phép) qua tranh minh hoạ.",
+    "muc_tieu_van_dong": "Giải thích được bằng lời vì sao một hành vi trong tình huống cho trước là vi phạm đạo đức/bản quyền khi sử dụng công nghệ số.",
+    "hoat_dong_note_tri_tue": "Quan sát các tình huống tranh vẽ và chỉ ra hành vi nào đúng, hành vi nào sai.",
+    "hoat_dong_note_van_dong": "Giải thích bằng lời lý do vì sao một tình huống cụ thể (ví dụ: đăng ảnh bạn khi chưa xin phép) là không nên làm."
+  },
+  "5": {
+    "muc_tieu_tri_tue": "Nhận biết được bảng tính giúp tính toán và trình bày số liệu qua ví dụ trực quan trước – sau khi xử lí.",
+    "muc_tieu_van_dong": "Giải thích được bằng lời sự khác nhau giữa 2 kiểu địa chỉ ô tính (cố định và thay đổi) qua ví dụ minh hoạ đơn giản, không yêu cầu tự gõ công thức.",
+    "hoat_dong_note_tri_tue": "Quan sát bảng tính mẫu trước và sau khi tính toán, chỉ ra ô nào chứa kết quả.",
+    "hoat_dong_note_van_dong": "Nêu bằng lời dự đoán kết quả khi sao chép một công thức mẫu sang ô khác, sau đó đối chiếu với kết quả thật."
+  },
+  "6": {
+    "muc_tieu_tri_tue": "Nhận biết được việc sắp xếp danh sách theo thứ tự (ví dụ: tên theo bảng chữ cái) qua ví dụ trực quan.",
+    "muc_tieu_van_dong": "Nêu được bằng lời tiêu chí muốn lọc/sắp xếp trên một bảng dữ liệu mẫu (ví dụ: lọc theo điểm cao nhất), giáo viên/bạn học hỗ trợ thao tác thực hiện.",
+    "hoat_dong_note_tri_tue": "Quan sát một danh sách trước và sau khi sắp xếp, chỉ ra thứ tự đã thay đổi thế nào.",
+    "hoat_dong_note_van_dong": "Đề xuất bằng lời 1 tiêu chí lọc dữ liệu phù hợp với bảng số liệu mẫu và giải thích vì sao chọn tiêu chí đó."
+  },
+  "7": {
+    "muc_tieu_tri_tue": "Nhận biết được biểu đồ giúp nhìn số liệu dễ hơn bảng số qua ví dụ so sánh trực quan.",
+    "muc_tieu_van_dong": "Giải thích được bằng lời ý nghĩa của một biểu đồ cột/tròn đơn giản đã có sẵn (ví dụ: cột nào cao nhất nghĩa là gì).",
+    "hoat_dong_note_tri_tue": "Quan sát một biểu đồ cột đơn giản và chỉ ra cột nào cao nhất, cột nào thấp nhất.",
+    "hoat_dong_note_van_dong": "Đọc và giải thích bằng lời ý nghĩa của biểu đồ mẫu (ví dụ: tháng nào bán được nhiều nhất, vì sao biết)."
+  },
+  "8": {
+    "muc_tieu_tri_tue": "Nhận biết được danh sách dạng liệt kê (dấu chấm đầu dòng) trong văn bản qua ví dụ trực quan.",
+    "muc_tieu_van_dong": "Nêu được bằng lời nội dung muốn trình bày dạng danh sách liệt kê trong một đoạn văn bản mẫu, giáo viên/bạn học hỗ trợ thao tác định dạng.",
+    "hoat_dong_note_tri_tue": "Quan sát một đoạn văn bản có danh sách liệt kê và đếm số lượng gạch đầu dòng.",
+    "hoat_dong_note_van_dong": "Sắp xếp bằng lời thứ tự các ý muốn trình bày thành danh sách liệt kê từ một đoạn văn bản cho trước."
+  },
+  "9": {
+    "muc_tieu_tri_tue": "Nhận biết được đầu trang, chân trang trên một văn bản mẫu (nơi đặt số trang, tên tài liệu) qua hình ảnh trực quan.",
+    "muc_tieu_van_dong": "Nêu được bằng lời nội dung muốn đặt ở đầu trang/chân trang (ví dụ: tên bài, số trang), giáo viên/bạn học hỗ trợ thao tác chèn.",
+    "hoat_dong_note_tri_tue": "Quan sát một văn bản mẫu và chỉ ra vị trí đầu trang, chân trang, số trang.",
+    "hoat_dong_note_van_dong": "Đề xuất bằng lời nội dung phù hợp để đặt ở đầu trang/chân trang cho văn bản mẫu."
+  },
+  "10": {
+    "muc_tieu_tri_tue": "Nhận biết được trang chiếu được trang trí đẹp hơn khi có màu sắc, cỡ chữ hợp lí qua ví dụ so sánh trực quan.",
+    "muc_tieu_van_dong": "Giải thích được bằng lời vì sao một cách phối màu/cỡ chữ trên trang chiếu mẫu dễ đọc hơn cách khác.",
+    "hoat_dong_note_tri_tue": "So sánh 2 trang chiếu mẫu (1 đẹp, 1 chưa đẹp) và chỉ ra trang nào dễ nhìn hơn.",
+    "hoat_dong_note_van_dong": "Giải thích bằng lời lý do vì sao một trang chiếu mẫu dễ đọc hơn trang còn lại (màu sắc, cỡ chữ)."
+  },
+  "11": {
+    "muc_tieu_tri_tue": "Nhận biết được bản mẫu (template) giúp trang chiếu đẹp nhanh hơn qua ví dụ trực quan trước – sau khi áp dụng.",
+    "muc_tieu_van_dong": "Nêu được bằng lời bản mẫu nào (trong 2-3 mẫu cho sẵn) phù hợp với chủ đề bài trình chiếu, giáo viên/bạn học hỗ trợ thao tác áp dụng.",
+    "hoat_dong_note_tri_tue": "Quan sát 2-3 bản mẫu trang chiếu có sẵn và chỉ ra mẫu nào mình thích nhất.",
+    "hoat_dong_note_van_dong": "Chọn bằng lời 1 bản mẫu phù hợp với chủ đề bài trình chiếu và giải thích lý do chọn."
+  },
+  "12": {
+    "muc_tieu_tri_tue": "Nhận biết được thuật toán là các bước làm việc theo thứ tự, chương trình là cách máy tính thực hiện các bước đó, qua ví dụ trực quan đơn giản.",
+    "muc_tieu_van_dong": "Trình bày lại được bằng lời các bước của một thuật toán đơn giản (3-4 bước) và giải thích chương trình sẽ thực hiện các bước đó như thế nào.",
+    "hoat_dong_note_tri_tue": "Quan sát một thuật toán đơn giản dạng tranh (các bước có đánh số) và chỉ ra bước nào làm trước, bước nào làm sau.",
+    "hoat_dong_note_van_dong": "Trình bày lại bằng lời các bước của một thuật toán quen thuộc (ví dụ: các bước pha một cốc nước) theo đúng thứ tự."
+  },
+  "13": {
+    "muc_tieu_tri_tue": "Nhận biết được một số kiểu dữ liệu đơn giản (số, chữ) qua ví dụ trực quan quen thuộc (tuổi là số, tên là chữ).",
+    "muc_tieu_van_dong": "Phân biệt được bằng lời một giá trị cho trước là kiểu số hay kiểu chữ, và giải thích vì sao.",
+    "hoat_dong_note_tri_tue": "Quan sát các ví dụ giá trị (5, \"Hà Nội\", 10) và chỉ ra đâu là số, đâu là chữ.",
+    "hoat_dong_note_van_dong": "Phân loại bằng lời một danh sách giá trị cho trước thành 2 nhóm: kiểu số và kiểu chữ, giải thích cách phân loại."
+  },
+  "14": {
+    "muc_tieu_tri_tue": "Nhận biết được ví dụ về việc lặp lại một hành động nhiều lần (ví dụ: nhảy dây 10 cái) qua tình huống quen thuộc.",
+    "muc_tieu_van_dong": "Giải thích được bằng lời sự khác nhau giữa làm một việc 1 lần và lặp lại việc đó nhiều lần, có ví dụ minh hoạ từ đời sống.",
+    "hoat_dong_note_tri_tue": "Đếm cùng giáo viên số lần một hành động được lặp lại trong một đoạn video/tranh minh hoạ ngắn.",
+    "hoat_dong_note_van_dong": "Nêu bằng lời một ví dụ về hành động lặp lại nhiều lần trong cuộc sống và số lần lặp lại là bao nhiêu."
+  },
+  "15": {
+    "muc_tieu_tri_tue": "Nhận biết được khi chương trình chạy sai kết quả (ví dụ: hình vẽ trên màn hình bị lệch) qua ví dụ trực quan trước – sau khi sửa lỗi.",
+    "muc_tieu_van_dong": "Chỉ ra được bằng lời chỗ nào trong một đoạn chương trình mẫu đơn giản có thể gây ra lỗi, dựa trên gợi ý trực quan (kết quả chạy sai).",
+    "hoat_dong_note_tri_tue": "So sánh kết quả chạy đúng và chạy sai của một chương trình mẫu (qua hình ảnh) và chỉ ra điểm khác nhau.",
+    "hoat_dong_note_van_dong": "Dự đoán bằng lời nguyên nhân có thể khiến một chương trình mẫu chạy ra kết quả sai, dựa trên các khối lệnh cho sẵn."
+  },
+  "16": {
+    "muc_tieu_tri_tue": "Nhận biết được tên một số nghề liên quan đến tin học (lập trình viên, thiết kế đồ hoạ) qua hình ảnh minh hoạ.",
+    "muc_tieu_van_dong": "Trình bày lại được bằng lời công việc chính của một nghề liên quan đến tin học mà em quan tâm, dựa trên thông tin gợi ý.",
+    "hoat_dong_note_tri_tue": "Quan sát hình ảnh minh hoạ các nghề liên quan tin học và gọi tên đúng nghề nghiệp.",
+    "hoat_dong_note_van_dong": "Chọn 1 nghề liên quan đến tin học mà em thích và nêu bằng lời lý do vì sao em thích nghề đó."
+  }
+}
