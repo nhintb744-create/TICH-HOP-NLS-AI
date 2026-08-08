@@ -16,6 +16,20 @@ app.config["MAX_CONTENT_LENGTH"] = 20 * 1024 * 1024  # 20MB
 
 AVAILABLE_KHOI = ["6", "7", "8", "9"]
 
+GAMES = [
+    {"file": "Be_ca.sb3", "name": "Bé cá"},
+    {"file": "cau_chuyen_o_vuon_truong.sb3", "name": "Câu chuyện ở vườn trường"},
+    {"file": "Chu_bo_di_theo_hinh_vuong.sb3", "name": "Chú bò đi theo hình vuông"},
+    {"file": "Hung_qua.sb3", "name": "Hứng quả"},
+    {"file": "Lai_xe.sb3", "name": "Lái xe"},
+    {"file": "Me_cung_.sb3", "name": "Mê cung"},
+    {"file": "meo_bat_bong.sb3", "name": "Mèo bắt bóng"},
+    {"file": "meo_khong_vang_loi.sb3", "name": "Mèo không vâng lời"},
+    {"file": "robot_tim_qua.sb3", "name": "Robot tìm quà"},
+    {"file": "viec_lam_truoc_khi_di_hoc.sb3", "name": "Việc làm trước khi đi học"},
+    {"file": "Xep_hinh.sb3", "name": "Xếp hình"},
+]
+
 
 @app.route("/", methods=["GET"])
 def home():
@@ -40,6 +54,9 @@ def process():
     disability_type = request.form.get("disability_type", "both")
     if disability_type not in ("both", "tri_tue", "van_dong"):
         disability_type = "both"
+    competency = request.form.get("competency", "both")
+    if competency not in ("both", "nls", "ai"):
+        competency = "both"
 
     if khoi not in AVAILABLE_KHOI:
         flash("Khối không hợp lệ.")
@@ -50,14 +67,15 @@ def process():
 
     job_id = uuid.uuid4().hex[:12]
     input_path = os.path.join(UPLOAD_DIR, f"{job_id}_input.docx")
-    output_name = f"{os.path.splitext(file.filename)[0]}_da_tich_hop_NLS_AI.docx"
+    suffix_map = {"both": "NLS_AI", "nls": "NLS", "ai": "AI"}
+    output_name = f"{os.path.splitext(file.filename)[0]}_da_tich_hop_{suffix_map[competency]}.docx"
     output_path = os.path.join(OUTPUT_DIR, f"{job_id}_{output_name}")
 
     file.save(input_path)
 
     try:
         log = integrate_docx(input_path, output_path, khoi, include_hskt=include_hskt,
-                              disability_type=disability_type)
+                              disability_type=disability_type, competency=competency)
     except Exception as e:
         flash(f"Có lỗi khi xử lý file: {e}")
         return redirect(url_for("tich_hop"))
@@ -67,6 +85,21 @@ def process():
 
     return render_template("result.html", log=log, download_id=os.path.basename(output_path),
                             output_name=output_name)
+
+
+@app.route("/games", methods=["GET"])
+def games():
+    return render_template("games.html", games=GAMES)
+
+
+@app.route("/games/play/<path:fname>", methods=["GET"])
+def play_game(fname):
+    game = next((g for g in GAMES if g["file"] == fname), None)
+    if not game:
+        flash("Không tìm thấy trò chơi.")
+        return redirect(url_for("games"))
+    file_url = request.url_root.rstrip("/") + url_for("static", filename=f"games/{fname}")
+    return render_template("play_game.html", game=game, file_url=file_url)
 
 
 @app.route("/download/<path:fname>", methods=["GET"])

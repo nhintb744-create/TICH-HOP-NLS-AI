@@ -46,6 +46,13 @@
     <label for="giao_an">File giáo án (.docx, gộp tất cả các bài)</label>
     <input type="file" name="giao_an" id="giao_an" accept=".docx" required>
 
+    <label for="competency">Năng lực cần tích hợp</label>
+    <select name="competency" id="competency">
+      <option value="both">Cả NLS và AI</option>
+      <option value="nls">Chỉ Năng lực số (NLS)</option>
+      <option value="ai">Chỉ Năng lực AI</option>
+    </select>
+
     <label style="display:flex; align-items:center; gap:8px; font-weight:400; margin-bottom:12px;">
       <input type="checkbox" name="include_hskt" id="include_hskt" style="width:auto; margin:0;"
              onchange="document.getElementById('hskt_type_wrap').style.display = this.checked ? 'block' : 'none';">
@@ -67,8 +74,11 @@
   <div class="note">
     <strong>Lưu ý:</strong> hệ thống dò các mốc chuẩn trong giáo án ("BÀI n",
     "Hoạt động n:", "Phẩm chất", "Bước 2" / "Thực hiện nhiệm vụ", "Mục tiêu",
-    "Nội dung"). Việc chọn hoạt động phù hợp dựa trên so khớp từ khóa tự động —
-    vui lòng rà soát lại kết quả trước khi sử dụng chính thức.
+    "Nội dung") một cách linh hoạt — vẫn nhận diện được ngay cả khi giáo án
+    trình bày không hoàn toàn giống bản mẫu (khác cách chia dòng, có định dạng
+    xen kẽ...), miễn còn giữ đúng các từ khóa neo và cấu trúc tương tự. Việc
+    chọn hoạt động phù hợp dựa trên so khớp từ khóa tự động — vui lòng rà soát
+    lại kết quả trước khi sử dụng chính thức.
   </div>
 </div>
 </body>
